@@ -42,7 +42,7 @@ final class EncuestasController
                     if ($sesion->entrar($_POST)) {
                         $this->redirigir('?vista=inicio');
                     }
-                    $mensaje = 'Usuario o contraseña incorrectos.';
+                    $mensaje = 'Autenticación fallida: verifica tu usuario y contraseña.';
                 } elseif ($accion === 'radicar' && $rol === 'ventanilla' && $usuario['punto']) {
                     $pantalla = 'radicar';
                     [$datos, $errores] = validarSolicitud($_POST);

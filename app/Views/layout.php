@@ -3,6 +3,15 @@ function e(mixed $valor): string
 {
     return htmlspecialchars((string) $valor, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
+
+$avisoVentana = '';
+if ($mensaje) {
+    $avisoVentana = $mensaje;
+} elseif ($errores) {
+    $avisoVentana = "Corrige los siguientes datos:\n- " . implode("\n- ", array_values($errores));
+} elseif ($radicada) {
+    $avisoVentana = "Solicitud #$radicada registrada correctamente.";
+}
 ?>
 <!doctype html>
 <html lang="es">
@@ -42,5 +51,12 @@ function e(mixed $valor): string
     <?php if ($mensaje): ?><p class="error" role="alert"><?= e($mensaje) ?></p><?php endif; ?>
     <?php require __DIR__ . '/' . $pantalla . '.php'; ?>
 </main>
+<?php if ($avisoVentana): ?>
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+        window.alert(<?= json_encode($avisoVentana, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>);
+    });
+</script>
+<?php endif; ?>
 </body>
 </html>
