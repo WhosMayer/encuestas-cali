@@ -8,6 +8,21 @@ function territorio(): array
     return $catalogo ??= json_decode(file_get_contents(__DIR__ . '/territorio.json'), true, 512, JSON_THROW_ON_ERROR);
 }
 
+function normalizarDireccion(string $direccion): string
+{
+    $direccion = mb_strtolower(trim($direccion), 'UTF-8');
+    $direccion = strtr($direccion, [
+        'á' => 'a', 'é' => 'e', 'í' => 'i', 'ó' => 'o', 'ú' => 'u',
+        'ü' => 'u', 'ñ' => 'n',
+    ]);
+    return preg_replace('/[^a-z0-9]+/', '', $direccion) ?? '';
+}
+
+function hashDireccion(string $direccion): string
+{
+    return hash('sha256', normalizarDireccion($direccion));
+}
+
 function validarSolicitud(array $entrada): array
 {
     $datos = [];

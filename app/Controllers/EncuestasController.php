@@ -46,9 +46,19 @@ final class EncuestasController
                 } elseif ($accion === 'radicar' && $rol === 'ventanilla' && $usuario['punto']) {
                     $pantalla = 'radicar';
                     [$datos, $errores] = validarSolicitud($_POST);
+                    if (!$errores && $solicitudesModelo->existeDireccion($datos['direccion'])) {
+                        $errores['direccion'] = 'Esta dirección ya tiene una solicitud registrada.';
+                    }
                     if (!$errores) {
-                        $_SESSION['radicada'] = $solicitudesModelo->guardar($datos, $usuario);
-                        $this->redirigir('?vista=radicar');
+                        try {
+                            $_SESSION['radicada'] = $solicitudesModelo->guardar($datos, $usuario);
+                            $this->redirigir('?vista=radicar');
+                        } catch (PDOException $error) {
+                            if ($error->getCode() !== '23000') {
+                                throw $error;
+                            }
+                            $errores['direccion'] = 'Esta dirección ya tiene una solicitud registrada.';
+                        }
                     }
                 } else {
                     http_response_code(403);

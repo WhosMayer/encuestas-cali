@@ -1,0 +1,44 @@
+# Plan de pruebas - Encuestas Cali
+
+## Pruebas funcionales
+
+| Código | Escenario | Resultado esperado |
+|---|---|---|
+| F-01 | Iniciar sesión con cada uno de los cinco perfiles | El sistema identifica el rol y muestra únicamente su módulo permitido |
+| F-02 | Radicar una solicitud urbana válida | Se crea un radicado con punto, fecha, barrio y coordenadas |
+| F-03 | Seleccionar comuna y barrio | El mapa centra el barrio y coloca un marcador que puede ajustarse |
+| F-04 | Registrar una dirección ya existente con cambios de mayúsculas o signos | El sistema conserva el formulario y rechaza la solicitud duplicada |
+| F-05 | Consultar la bitácora por fecha | Se muestran las solicitudes de todos los puntos para el día seleccionado |
+
+## Pruebas de seguridad
+
+| Código | Riesgo comprobado | Procedimiento | Resultado esperado |
+|---|---|---|---|
+| S-01 | Acceso sin autorización | Abrir `?vista=bitacora` con el perfil ventanilla | Respuesta 403 y aviso de acceso denegado |
+| S-02 | Solicitud falsificada | Enviar un POST sin el token CSRF | Respuesta 403 sin modificar la base de datos |
+| S-03 | Inyección SQL | Usar `' OR 1=1 --` como usuario | Inicio de sesión rechazado porque se usan consultas preparadas |
+| S-04 | Inyección de HTML | Registrar caracteres `<script>` en nombres | Los caracteres se muestran como texto mediante escape HTML |
+| S-05 | Contraseña expuesta | Revisar la tabla usuarios | Solo se almacena el hash generado por `password_hash` |
+| S-06 | Doble radicación | Enviar dos veces la misma dirección | La validación y el índice único impiden el segundo registro |
+
+## Pruebas de usabilidad
+
+| Código | Comprobación | Criterio de aceptación |
+|---|---|---|
+| U-01 | Error en un campo | Los datos correctos permanecen y el error aparece junto al campo |
+| U-02 | Autocompletado del navegador | El formulario no propone el correo guardado en campos de nombres o dirección |
+| U-03 | Ubicación cartográfica | Al seleccionar un sector aparece un estado de búsqueda y el mapa se centra |
+| U-04 | Navegación con teclado | Todos los controles reciben foco visible y funcionan con Tab y Enter |
+| U-05 | Pantalla pequeña | El formulario pasa de dos columnas a una sin desplazamiento horizontal |
+
+## Prueba individual
+
+Cada integrante debe ejecutar una prueba completa sin ayuda y explicar el recorrido del código.
+
+1. Iniciar sesión con un perfil asignado.
+2. Ejecutar su escenario funcional y uno de seguridad.
+3. Mostrar la evidencia en pantalla y el resultado en la base de datos o bitácora.
+4. Explicar qué controlador, modelo y vista participan.
+5. Registrar fecha, resultado obtenido y observaciones en la tabla de evidencia del informe.
+
+Escenarios sugeridos: ventanilla registra y valida duplicados; enrutador consulta y abre un radicado; un tercer integrante demuestra permisos, CSRF y pruebas automáticas.

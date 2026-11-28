@@ -65,6 +65,13 @@ main .accion { color: white; text-decoration: none; }
 button:hover, main .accion:hover { background: #07534e; }
 :focus-visible { outline: 3px solid #b7630c; outline-offset: 3px; }
 #mapa { min-height: 300px; background: #e4eeec; border: 1px solid var(--borde); border-radius: 12px; overflow: hidden; }
+.estado-mapa { color: var(--texto-secundario); font-size: .92rem; }
+.estado-mapa[data-estado="cargando"] { color: #8a5707; }
+.estado-mapa[data-estado="correcto"] { color: #155438; }
+.estado-mapa[data-estado="error"] { color: #832a26; }
+.mensaje-campo { margin-top: .3rem; color: #832a26; font-weight: 650; }
+input[aria-invalid="true"], select[aria-invalid="true"] { border-color: #b23b34; background: #fff8f7; }
+.autocompletado-trampa { position: fixed; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .error, .exito { padding: .7rem 1.4rem; border-radius: 9px; background: #ffe8e5; color: #832a26; }
 .error a { color: inherit; }
 .exito { background: #dbf4e4; color: #155438; }

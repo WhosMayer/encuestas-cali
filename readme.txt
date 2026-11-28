@@ -12,8 +12,10 @@ Requisitos: PHP 8.0+ con pdo_mysql y mbstring, y MySQL o MariaDB.
 Cuentas: administrador, ventanilla, encuestador, calidad, enrutador.
 Ventanilla usa la oficina principal. También hay cuentas ventanilla1,
 ventanilla6, ventanilla7, ventanilla13, ventanilla14, ventanilla20 y ventanilla21.
-El mapa usa Leaflet y OpenStreetMap y necesita internet. También puedes escribir
-las coordenadas. El catálogo territorial incluye 339 barrios y sectores de 22
+El mapa usa Leaflet 1.9.4, OpenStreetMap y Nominatim, por lo que necesita internet.
+Al elegir barrio o corregimiento lo ubica automáticamente y permite ajustar el
+marcador. También puedes escribir las coordenadas. El catálogo territorial incluye
+339 barrios y sectores de 22
 comunas y 15 corregimientos. El servidor verifica que el barrio corresponda
 a la comuna seleccionada. El mapa guarda la posición marcada por ventanilla.
 Fuente: Departamento Administrativo de Planeación – Alcaldía Distrital de
@@ -25,7 +27,14 @@ Descarga: https://idesc.cali.gov.co/download/divipola/divipola.rar
 Para otra instalación configura ENCUESTAS_DSN, ENCUESTAS_DB_USER y
 ENCUESTAS_DB_PASSWORD. Usa public como raíz del servidor web.
 
+Si actualizas una instalación anterior, ejecuta una vez:
+   & C:/xampp/php/php.exe scripts/migrar-direcciones.php
+La migración conserva los registros históricos y activa el bloqueo de nuevas
+direcciones repetidas. El formulario desactiva el autocompletado para impedir que
+el navegador inserte un correo guardado en nombres o dirección.
+
 Pruebas: C:/xampp/php/php.exe ci/check.php
+Plan de pruebas funcionales, seguridad, usabilidad e individual: docs/plan-pruebas.md
 Jenkins: crea una tarea Pipeline desde SCM para este repositorio y selecciona
 Jenkinsfile. El agente necesita Git y PHP con mbstring. El pipeline comprueba
 sintaxis y reglas de validación sin necesitar una base de datos.

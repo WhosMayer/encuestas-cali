@@ -3,16 +3,24 @@ declare(strict_types=1);
 
 final class Solicitud
 {
+    public function existeDireccion(string $direccion): bool
+    {
+        $consulta = conectar()->prepare('SELECT 1 FROM solicitudes WHERE direccion_hash = ? LIMIT 1');
+        $consulta->execute([hashDireccion($direccion)]);
+        return (bool) $consulta->fetchColumn();
+    }
+
     public function guardar(array $datos, array $usuario): string
     {
         $db = conectar();
         $consulta = $db->prepare(
-            'INSERT INTO solicitudes (nombres, apellidos, celular, direccion, zona, comuna, barrio, corregimiento,
+            'INSERT INTO solicitudes (nombres, apellidos, celular, direccion, direccion_hash, zona, comuna, barrio, corregimiento,
              latitud, longitud, fecha, creado_por, punto)
-             VALUES (:nombres, :apellidos, :celular, :direccion, :zona, :comuna, :barrio, :corregimiento,
+             VALUES (:nombres, :apellidos, :celular, :direccion, :direccion_hash, :zona, :comuna, :barrio, :corregimiento,
              :latitud, :longitud, :fecha, :creado_por, :punto)'
         );
         $consulta->execute($datos + [
+            'direccion_hash' => hashDireccion($datos['direccion']),
             'fecha' => date('Y-m-d H:i:s'),
             'creado_por' => $usuario['id'],
             'punto' => $usuario['punto'],

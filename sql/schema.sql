@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS solicitudes (
     apellidos VARCHAR(160) NOT NULL,
     celular CHAR(10) NOT NULL,
     direccion VARCHAR(160) NOT NULL,
+    direccion_hash CHAR(64) NULL,
     zona ENUM('urbana','rural') NOT NULL,
     comuna TINYINT UNSIGNED NULL,
     barrio VARCHAR(120) NULL,
@@ -34,6 +35,7 @@ CREATE TABLE IF NOT EXISTS solicitudes (
     fecha DATETIME NOT NULL,
     creado_por INT UNSIGNED NOT NULL,
     punto TINYINT UNSIGNED NOT NULL,
+    UNIQUE INDEX uq_solicitudes_direccion_hash (direccion_hash),
     INDEX (fecha, id),
     FOREIGN KEY (creado_por) REFERENCES usuarios(id),
     FOREIGN KEY (punto) REFERENCES puntos(comuna)

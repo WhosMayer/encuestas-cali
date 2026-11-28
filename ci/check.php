@@ -28,6 +28,10 @@ $pruebas = [
     'Rechaza un barrio de otra comuna' => isset($barrioAjeno['barrio']),
     'Cambio de mes en bitácora' => limitesDia('2026-11-30') === ['2026-11-30 00:00:00', '2026-12-01 00:00:00'],
     'Rechaza una fecha que no existe' => limitesDia('2026-11-31') === null,
+    'Normaliza mayúsculas, espacios y signos de una dirección' =>
+        normalizarDireccion(' CL 3A 17B - 04 ') === normalizarDireccion('cl 3a 17b-04'),
+    'Genera el mismo identificador para direcciones equivalentes' =>
+        hashDireccion('Carrera 10 # 20-30') === hashDireccion(' CARRERA 10 20 30 '),
 ];
 foreach ($pruebas as $nombre => $ok) {
     if (!$ok) {

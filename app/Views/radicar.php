@@ -13,13 +13,24 @@
         <?php endforeach; ?>
     </ul>
 <?php endif; ?>
-<form method="post" class="panel">
+<form method="post" class="panel" autocomplete="off" data-form-type="other">
     <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
+    <div class="autocompletado-trampa" aria-hidden="true">
+        <label>Correo
+            <input type="email" name="correo_autocompletado" autocomplete="email" tabindex="-1">
+        </label>
+    </div>
     <h2>Datos de la solicitud</h2>
     <div class="campos">
         <?php foreach (['nombres' => 'Nombres', 'apellidos' => 'Apellidos', 'celular' => 'Celular', 'direccion' => 'Dirección'] as $campo => $etiqueta): ?>
             <label><?= e($etiqueta) ?>
-                <input id="<?= e($campo) ?>" name="<?= e($campo) ?>" value="<?= e($datos[$campo] ?? '') ?>" required>
+                <input id="<?= e($campo) ?>" name="<?= e($campo) ?>" value="<?= e($datos[$campo] ?? '') ?>"
+                       <?= $campo === 'celular' ? 'type="tel" inputmode="numeric"' : 'type="text"' ?>
+                       autocomplete="off" data-form-type="other" required
+                       <?= isset($errores[$campo]) ? 'aria-invalid="true" aria-describedby="' . e($campo) . '-error"' : '' ?>>
+                <?php if (isset($errores[$campo])): ?>
+                    <small class="mensaje-campo" id="<?= e($campo) ?>-error"><?= e($errores[$campo]) ?></small>
+                <?php endif; ?>
             </label>
         <?php endforeach; ?>
         <label>Zona
@@ -58,7 +69,8 @@
         </label>
     </div>
     <h2>Ubicación de la visita</h2>
-    <p>Marca el sitio en el mapa o escribe las coordenadas.</p>
+    <p>Al elegir el barrio o corregimiento, el mapa lo ubicará automáticamente. Después puedes mover el marcador al sitio exacto.</p>
+    <p id="estado-mapa" class="estado-mapa" role="status" aria-live="polite">Selecciona la zona y el sector de la visita.</p>
     <div id="mapa" aria-label="Mapa de Cali"></div>
     <div class="campos">
         <label>Latitud <input id="latitud" name="latitud" inputmode="decimal" value="<?= e($datos['latitud'] ?? '') ?>" required></label>
