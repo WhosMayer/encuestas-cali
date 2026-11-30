@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "output" / "pdf" / "Informe-Encuestas-Cali-Entrega-Final.pdf"
 
 # Versión aprobada por Jenkins que respalda este informe.
-COMMIT_VALIDADO = "531844f"
-EJECUCION_JENKINS = "#7"
+COMMIT_VALIDADO = "4666555"
+EJECUCION_JENKINS = "#8"
 PRUEBAS_AUTOMATICAS = 23
 
 VERDE_OSCURO = colors.HexColor("#12383A")
