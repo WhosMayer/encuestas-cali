@@ -1,4 +1,4 @@
-Encuestas Cali — primera entrega
+Encuestas Cali — entrega final
 
 Requisitos: PHP 8.0+ con pdo_mysql y mbstring, y MySQL o MariaDB.
 1. Inicia MySQL e importa sql/schema.sql desde phpMyAdmin.
@@ -29,6 +29,7 @@ ENCUESTAS_DB_PASSWORD. Usa public como raíz del servidor web.
 
 Si actualizas una instalación anterior, ejecuta una vez:
    & C:/xampp/php/php.exe scripts/migrar-direcciones.php
+   & C:/xampp/php/php.exe scripts/migrar-entrega-final.php
 La migración conserva los registros históricos y activa el bloqueo de nuevas
 direcciones repetidas. El formulario desactiva el autocompletado para impedir que
 el navegador inserte un correo guardado en nombres o dirección.
@@ -38,3 +39,17 @@ Plan de pruebas funcionales, seguridad, usabilidad e individual: docs/plan-prueb
 Jenkins: crea una tarea Pipeline desde SCM para este repositorio y selecciona
 Jenkinsfile. El agente necesita Git y PHP con mbstring. El pipeline comprueba
 sintaxis y reglas de validación sin necesitar una base de datos.
+
+Módulos de la entrega final:
+- Administrador: dashboard e informe PDF.
+- Ventanilla: radicación y entrega de hojas de ruta del punto asignado.
+- Enrutador: bitácora y generación de cargas de hasta 20 encuestas.
+- Encuestador: consulta y PDF de sus hojas de ruta.
+- Calidad: acceso por perfil y consulta de puntos de atención.
+- Todos los perfiles: mapa con los ocho puntos fijos requeridos.
+
+Documentación final:
+- Historias de usuario: docs/historias-usuario.md
+- Scrum: docs/scrum.md
+- Modelo ER: docs/modelo-er.mmd
+- DevOps: docs/devops.md

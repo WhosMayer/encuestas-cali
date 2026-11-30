@@ -33,6 +33,18 @@
             <h2>Consulta la operación del día</h2>
             <p>Revisa las solicitudes de todos los puntos de atención y abre cada radicado para ver su información completa.</p>
             <a class="accion" href="?vista=bitacora">Consultar bitácora</a>
+        <?php elseif ($rol === 'administrador'): ?>
+            <h2>Analiza la operación</h2>
+            <p>Consulta indicadores, puntos de atención y genera el informe administrativo en PDF.</p>
+            <a class="accion" href="?vista=dashboard">Abrir dashboard</a>
+        <?php elseif ($rol === 'encuestador'): ?>
+            <h2>Consulta tus recorridos</h2>
+            <p>Abre las hojas de ruta asignadas, revisa el orden de visitas y descarga el PDF.</p>
+            <a class="accion" href="?vista=mis-rutas">Ver mis rutas</a>
+        <?php elseif ($rol === 'calidad'): ?>
+            <h2>Consulta la cobertura</h2>
+            <p>Revisa la ubicación de los puntos fijos de atención definidos para la operación.</p>
+            <a class="accion" href="?vista=puntos">Ver puntos</a>
         <?php else: ?>
             <h2>Tu sesión está lista</h2>
             <p>Las funciones especializadas de este perfil se incorporarán en la siguiente etapa del proyecto.</p>

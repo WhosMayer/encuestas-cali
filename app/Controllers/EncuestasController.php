@@ -7,18 +7,33 @@ final class EncuestasController
     {
         $usuario = $_SESSION['usuario'] ?? null;
         $rol = $usuario['rol'] ?? null;
-        $modulo = ['ventanilla' => 'radicar', 'enrutador' => 'bitacora'][$rol] ?? 'inicio';
+        $modulos = [
+            'administrador' => 'dashboard',
+            'ventanilla' => 'radicar',
+            'encuestador' => 'mis-rutas',
+            'calidad' => 'inicio',
+            'enrutador' => 'bitacora',
+        ];
+        $permitidasPorRol = [
+            'administrador' => ['inicio', 'dashboard', 'puntos', 'informe', 'ruta', 'ruta-pdf'],
+            'ventanilla' => ['inicio', 'radicar', 'entregas', 'puntos', 'ruta', 'ruta-pdf'],
+            'encuestador' => ['inicio', 'mis-rutas', 'puntos', 'ruta', 'ruta-pdf'],
+            'calidad' => ['inicio', 'puntos'],
+            'enrutador' => ['inicio', 'bitacora', 'detalle', 'rutas', 'puntos', 'ruta', 'ruta-pdf'],
+        ];
+        $modulo = $modulos[$rol] ?? 'inicio';
         $pantalla = $usuario ? ($_GET['vista'] ?? $modulo) : 'acceso';
-        $permitidas = $usuario ? ['inicio', $modulo] : ['acceso'];
-        if ($rol === 'enrutador') {
-            $permitidas[] = 'detalle';
-        }
+        $permitidas = $usuario ? ($permitidasPorRol[$rol] ?? ['inicio']) : ['acceso'];
 
-        $datos = $errores = $solicitudes = [];
-        $detalle = null;
+        $datos = $errores = $solicitudes = $rutas = $pendientes = $encuestadores = $puntos = [];
+        $metricas = [];
+        $detalle = $ruta = null;
         $mensaje = '';
+        $notificacion = $_SESSION['notificacion'] ?? '';
+        unset($_SESSION['notificacion']);
         $fecha = $_GET['fecha'] ?? date('Y-m-d');
         $solicitudesModelo = new Solicitud();
+
         if (!in_array($pantalla, $permitidas, true)) {
             http_response_code(403);
             $pantalla = $usuario ? 'inicio' : 'acceso';
@@ -27,20 +42,17 @@ final class EncuestasController
 
         try {
             if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-                $token = $_POST['csrf'] ?? null;
-                if (!is_string($token) || !hash_equals($_SESSION['csrf'], $token)) {
-                    http_response_code(403);
-                    exit('La sesión del formulario venció. Recarga la página.');
-                }
-
+                $this->validarCsrf();
                 $accion = $_POST['accion'] ?? null;
                 $sesion = new SesionController();
+
                 if ($accion === 'salir' && $usuario) {
                     $sesion->salir();
                     $this->redirigir('./');
-                } elseif ($accion === 'entrar' && !$usuario) {
+                }
+                if ($accion === 'entrar' && !$usuario) {
                     if ($sesion->entrar($_POST)) {
-                        $this->redirigir('?vista=inicio');
+                        $this->redirigir('./');
                     }
                     $mensaje = 'Autenticación fallida: verifica tu usuario y contraseña.';
                 } elseif ($accion === 'radicar' && $rol === 'ventanilla' && $usuario['punto']) {
@@ -60,7 +72,29 @@ final class EncuestasController
                             $errores['direccion'] = 'Esta dirección ya tiene una solicitud registrada.';
                         }
                     }
-                } else {
+                } elseif ($accion === 'generar-ruta' && $rol === 'enrutador') {
+                    $pantalla = 'rutas';
+                    [$ids, $errorCarga] = validarCargaRuta($_POST['solicitudes'] ?? null);
+                    $encuestadorId = filter_var($_POST['encuestador'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) ?: 0;
+                    $punto = filter_var($_POST['punto'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) ?: 0;
+                    $fechaRuta = is_string($_POST['fecha_ruta'] ?? null) ? $_POST['fecha_ruta'] : '';
+                    if ($errorCarga) {
+                        throw new DomainException($errorCarga);
+                    }
+                    if (!fechaRutaValida($fechaRuta)) {
+                        throw new DomainException('Selecciona una fecha de ruta válida desde hoy en adelante.');
+                    }
+                    $rutaId = (new Ruta())->crear($ids, $encuestadorId, $punto, $fechaRuta, (int) $usuario['id']);
+                    $_SESSION['notificacion'] = 'Hoja de ruta #' . $rutaId . ' generada correctamente.';
+                    $this->redirigir('?vista=ruta&id=' . $rutaId);
+                } elseif ($accion === 'entregar-ruta' && $rol === 'ventanilla' && $usuario['punto']) {
+                    $rutaId = filter_var($_POST['ruta_id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) ?: 0;
+                    if (!(new Ruta())->marcarEntregada($rutaId, (int) $usuario['punto'], (int) $usuario['id'])) {
+                        throw new DomainException('La hoja no pertenece a este punto o ya fue entregada.');
+                    }
+                    $_SESSION['notificacion'] = 'Hoja de ruta #' . $rutaId . ' entregada al encuestador.';
+                    $this->redirigir('?vista=entregas');
+                } elseif ($accion !== 'entrar') {
                     http_response_code(403);
                     exit('Tu perfil no tiene permiso para realizar esta acción.');
                 }
@@ -76,12 +110,51 @@ final class EncuestasController
                 }
             } elseif ($pantalla === 'detalle') {
                 $fecha = is_string($fecha) && limitesDia($fecha) ? $fecha : date('Y-m-d');
-                $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+                $id = $this->idSolicitado();
                 $detalle = $id ? $solicitudesModelo->buscar($id) : null;
                 if (!$detalle) {
                     http_response_code(404);
                     $mensaje = 'No encontramos ese radicado.';
                 }
+            } elseif ($pantalla === 'rutas') {
+                $modeloRutas = new Ruta();
+                $rutas = $modeloRutas->listar();
+                $pendientes = $modeloRutas->pendientes();
+                $encuestadores = $modeloRutas->encuestadores();
+                $puntos = $modeloRutas->puntos();
+            } elseif ($pantalla === 'entregas') {
+                $rutas = (new Ruta())->delPunto((int) $usuario['punto']);
+            } elseif ($pantalla === 'mis-rutas') {
+                $rutas = (new Ruta())->delEncuestador((int) $usuario['id']);
+            } elseif (in_array($pantalla, ['ruta', 'ruta-pdf'], true)) {
+                $ruta = (new Ruta())->buscar($this->idSolicitado());
+                if (!$ruta || !$this->puedeVerRuta($ruta, $usuario)) {
+                    http_response_code(404);
+                    $mensaje = 'No encontramos esa hoja de ruta o no tienes permiso para verla.';
+                    $pantalla = 'inicio';
+                    $ruta = null;
+                } elseif ($pantalla === 'ruta-pdf') {
+                    $this->enviarPdfRuta($ruta);
+                }
+            } elseif ($pantalla === 'dashboard') {
+                $dashboard = new Dashboard();
+                $metricas = $dashboard->resumen();
+                $puntos = $dashboard->porPunto();
+                $rutas = array_slice((new Ruta())->listar(), 0, 6);
+            } elseif ($pantalla === 'puntos') {
+                $puntos = (new Dashboard())->porPunto();
+            } elseif ($pantalla === 'informe') {
+                $dashboard = new Dashboard();
+                $this->enviarPdfAdministrativo($dashboard->resumen(), $dashboard->porPunto());
+            }
+        } catch (DomainException $error) {
+            $mensaje = $error->getMessage();
+            if ($pantalla === 'rutas') {
+                $modeloRutas = new Ruta();
+                $rutas = $modeloRutas->listar();
+                $pendientes = $modeloRutas->pendientes();
+                $encuestadores = $modeloRutas->encuestadores();
+                $puntos = $modeloRutas->puntos();
             }
         } catch (PDOException $error) {
             http_response_code(503);
@@ -94,7 +167,89 @@ final class EncuestasController
         require __DIR__ . '/../Views/layout.php';
     }
 
-    private function redirigir(string $url): void
+    private function validarCsrf(): void
+    {
+        $token = $_POST['csrf'] ?? null;
+        if (!is_string($token) || !hash_equals($_SESSION['csrf'], $token)) {
+            http_response_code(403);
+            exit('La sesión del formulario venció. Recarga la página.');
+        }
+    }
+
+    private function idSolicitado(): int
+    {
+        return filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) ?: 0;
+    }
+
+    private function puedeVerRuta(array $ruta, array $usuario): bool
+    {
+        return match ($usuario['rol']) {
+            'administrador', 'enrutador' => true,
+            'ventanilla' => (int) $ruta['punto_entrega'] === (int) $usuario['punto'],
+            'encuestador' => (int) $ruta['encuestador_id'] === (int) $usuario['id'],
+            default => false,
+        };
+    }
+
+    private function enviarPdfAdministrativo(array $metricas, array $puntos): never
+    {
+        $lineas = [
+            'Fecha de generación: ' . date('d/m/Y H:i'),
+            'Total de solicitudes: ' . $metricas['solicitudes'],
+            'Solicitudes pendientes de asignación: ' . $metricas['pendientes'],
+            'Solicitudes con más de 15 días sin asignar: ' . $metricas['vencidas'],
+            'Hojas de ruta generadas: ' . $metricas['rutas'],
+            'Hojas entregadas: ' . $metricas['entregadas'],
+            'Encuestadores registrados: ' . $metricas['encuestadores'],
+            'Solicitudes urbanas: ' . $metricas['urbanas'],
+            'Solicitudes rurales: ' . $metricas['rurales'],
+            '',
+            'Solicitudes por punto de atención:',
+        ];
+        foreach ($puntos as $punto) {
+            $lineas[] = '- ' . $punto['nombre'] . ': ' . $punto['solicitudes'];
+        }
+        $this->salidaPdf('informe-administrativo.pdf', PdfSimple::crear('Encuestas Cali - Informe administrativo', $lineas));
+    }
+
+    private function enviarPdfRuta(array $ruta): never
+    {
+        $lineas = [
+            'Hoja de ruta #' . $ruta['id'],
+            'Fecha de trabajo: ' . $ruta['fecha_ruta'],
+            'Encuestador: ' . $ruta['encuestador'],
+            'Punto de entrega: ' . $ruta['punto_nombre'],
+            'Estado: ' . ucfirst($ruta['estado']),
+            'Total de encuestas: ' . count($ruta['solicitudes']),
+            '',
+            'Orden de visitas:',
+        ];
+        foreach ($ruta['solicitudes'] as $solicitud) {
+            $sector = $solicitud['barrio'] ?: $solicitud['corregimiento'];
+            $lineas[] = sprintf(
+                '%02d. #%d - %s %s - %s - %s - Tel. %s',
+                $solicitud['orden'],
+                $solicitud['id'],
+                $solicitud['nombres'],
+                $solicitud['apellidos'],
+                $solicitud['direccion'],
+                $sector,
+                $solicitud['celular']
+            );
+        }
+        $this->salidaPdf('hoja-ruta-' . $ruta['id'] . '.pdf', PdfSimple::crear('Encuestas Cali - Hoja de ruta', $lineas));
+    }
+
+    private function salidaPdf(string $nombre, string $contenido): never
+    {
+        header('Content-Type: application/pdf');
+        header('Content-Disposition: inline; filename="' . $nombre . '"');
+        header('Content-Length: ' . strlen($contenido));
+        echo $contenido;
+        exit;
+    }
+
+    private function redirigir(string $url): never
     {
         header('Location: ' . $url, true, 303);
         exit;

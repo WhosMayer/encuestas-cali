@@ -1,0 +1,64 @@
+# Historias de usuario - Encuestas Cali
+
+## HU-01 - Acceso por perfiles
+
+Como integrante de la operación quiero iniciar sesión con mi perfil para acceder únicamente a las funciones autorizadas.
+
+**Criterios de aceptación:** existen los perfiles administrador, ventanilla, encuestador, calidad y enrutador; una URL no autorizada responde 403; las contraseñas se almacenan con hash.
+
+## HU-02 - Radicación en ventanilla
+
+Como usuario de ventanilla quiero registrar los datos del solicitante para iniciar el proceso de encuesta.
+
+**Criterios de aceptación:** guarda nombres, apellidos, celular, dirección, zona y sector; conserva los datos ante errores; impide direcciones duplicadas.
+
+## HU-03 - Georreferenciación
+
+Como usuario de ventanilla quiero ubicar la solicitud en un mapa para que el recorrido use coordenadas confiables.
+
+**Criterios de aceptación:** ubica barrio o corregimiento, permite ajustar el marcador y guarda latitud y longitud.
+
+## HU-04 - Bitácora diaria
+
+Como enrutador quiero consultar las solicitudes de todos los puntos por fecha para preparar las cargas de trabajo.
+
+**Criterios de aceptación:** consolida todos los puntos, permite abrir el detalle y valida fechas inexistentes.
+
+## HU-05 - Puntos fijos de atención
+
+Como integrante de la operación quiero visualizar los puntos de las comunas 1, 6, 7, 13, 14, 20, 21 y 17 para reconocer la cobertura urbana.
+
+**Criterios de aceptación:** muestra ocho marcadores estáticos, identifica la oficina principal en la comuna 17 y presenta coordenadas.
+
+## HU-06 - Generación de hoja de ruta
+
+Como enrutador quiero agrupar hasta 20 solicitudes pendientes para asignar una carga controlada a un encuestador.
+
+**Criterios de aceptación:** selecciona máximo 20 solicitudes no asignadas, encuestador, fecha y punto; impide asignaciones duplicadas; genera orden e identificador de hoja.
+
+## HU-07 - Entrega y consulta de ruta
+
+Como usuario de ventanilla quiero entregar la hoja programada en mi punto y como encuestador quiero consultarla para iniciar el recorrido.
+
+**Criterios de aceptación:** ventanilla solo ve rutas de su punto, registra fecha de entrega, el encuestador solo ve sus rutas y ambos pueden abrir el PDF.
+
+## HU-08 - Informe administrativo en PDF
+
+Como administrador quiero descargar un informe PDF para conservar evidencia de los indicadores operativos.
+
+**Criterios de aceptación:** el PDF incluye fecha, solicitudes, pendientes, vencidas, rutas, entregas, encuestadores y distribución por punto.
+
+## HU-09 - Dashboard
+
+Como administrador quiero ver indicadores resumidos para analizar atención, asignación y cumplimiento.
+
+**Criterios de aceptación:** presenta tarjetas de indicadores, distribución urbana/rural, mapa de puntos y rutas recientes.
+
+## Requerimientos no funcionales
+
+- **Seguridad:** sesiones HTTP-only, CSRF, consultas preparadas, control por rol y escape HTML.
+- **Usabilidad:** diseño adaptable, foco visible, mensajes junto al campo y navegación consistente.
+- **Rendimiento:** índices para fecha, estado y asignación única; consultas paginables en una evolución futura.
+- **Disponibilidad:** alternativa manual de coordenadas cuando el servicio cartográfico no responda.
+- **Portabilidad:** ejecución local con XAMPP en Windows y configuración externa mediante variables de entorno.
+- **Mantenibilidad:** separación MVC, reglas de dominio y pruebas automatizadas en Jenkins.

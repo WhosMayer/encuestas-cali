@@ -484,6 +484,54 @@ td small { display: block; margin-top: .12rem; }
 .ficha dd { margin: 0; color: var(--azul-900); font-weight: 650; overflow-wrap: anywhere; }
 .detalle-acciones { margin-top: 1rem; }
 
+/* Entrega final: rutas, puntos y dashboard */
+.bloque-separado { margin-top: 1.35rem; }
+.ruta-config { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tabla-seleccion { max-height: 520px; border: 1px solid var(--borde); border-radius: 13px; }
+.tabla-seleccion thead { position: sticky; top: 0; z-index: 2; }
+.check-ruta { width: 20px; min-height: 20px; margin: 0 auto; accent-color: var(--turquesa-700); }
+.dias-espera { display: inline-flex; padding: .3rem .5rem; color: #536d7d; background: #edf3f6; border-radius: 8px; white-space: nowrap; }
+.dias-espera.vencida { color: #982f2f; background: #fff0f0; font-weight: 750; }
+.estado-chip { display: inline-flex; align-items: center; padding: .32rem .62rem; border-radius: 999px; font-size: .74rem; font-weight: 800; }
+.estado-chip.generada { color: #87600d; background: #fff3d2; }
+.estado-chip.entregada { color: #226b4a; background: #e5f6ed; }
+.ruta-resumen { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rutas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 1rem; }
+.ruta-card { padding: 1.25rem; background: #fff; border: 1px solid var(--borde); border-radius: 16px; box-shadow: 0 10px 28px rgba(16,42,67,.05); }
+.ruta-card-top { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1rem; }
+.ruta-card > p { margin-top: .35rem; color: var(--texto-secundario); }
+.ruta-card dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 1.2rem 0; }
+.ruta-card dt { color: var(--texto-secundario); font-size: .72rem; font-weight: 750; text-transform: uppercase; }
+.ruta-card dd { margin: .2rem 0 0; color: var(--azul-900); font-weight: 700; }
+.ruta-card-acciones { display: flex; flex-wrap: wrap; gap: .6rem; }
+.ruta-card-acciones form { margin: 0; }
+.panel-vacio { grid-column: 1 / -1; background: #fff; border: 1px solid var(--borde); border-radius: 16px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .85rem; margin-bottom: 1.2rem; }
+.kpi-card { position: relative; min-height: 112px; overflow: hidden; padding: 1.1rem; background: #fff; border: 1px solid var(--borde); border-radius: 15px; }
+.kpi-card::after { position: absolute; right: -18px; bottom: -28px; width: 75px; height: 75px; content: ''; background: currentColor; border-radius: 50%; opacity: .08; }
+.kpi-card small, .kpi-card strong { display: block; }
+.kpi-card small { margin-bottom: .35rem; color: var(--texto-secundario); font-size: .73rem; }
+.kpi-card strong { color: var(--azul-950); font-size: 2rem; }
+.kpi-card.azul { color: #2674a8; border-top: 3px solid #2674a8; }
+.kpi-card.amarillo { color: #c0871b; border-top: 3px solid #e8aa28; }
+.kpi-card.verde { color: #2f9e72; border-top: 3px solid #2f9e72; }
+.kpi-card.rojo { color: #c54343; border-top: 3px solid #c54343; }
+.dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(250px, .65fr); gap: 1rem; }
+#puntos-mapa { min-height: 410px; background: #dfeaed; }
+.mapa-card #puntos-mapa { border-radius: 0 0 var(--radio) var(--radio); }
+.distribucion { display: grid; gap: 1rem; padding: 1.4rem; }
+.distribucion div { display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: #f3f8fa; border-radius: 12px; }
+.distribucion span { color: var(--texto-secundario); }
+.distribucion strong { color: var(--azul-900); font-size: 1.6rem; }
+.mapa-puntos-card { padding: .75rem; }
+.mapa-puntos-card #puntos-mapa { min-height: 520px; border-radius: 13px; }
+.puntos-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; }
+.punto-card { padding: 1.15rem; background: #fff; border: 1px solid var(--borde); border-radius: 15px; }
+.punto-card > span { color: var(--turquesa-700); font-size: .72rem; font-weight: 800; text-transform: uppercase; }
+.punto-card h2 { margin-top: .3rem; font-size: 1.05rem; }
+.punto-card p { margin: .65rem 0; color: var(--texto-secundario); font-size: .79rem; }
+.punto-card strong { color: var(--azul-800); font-size: .85rem; }
+
 /* Adaptación */
 @media (max-width: 980px) {
     .app-shell { grid-template-columns: 1fr; }
@@ -505,6 +553,8 @@ td small { display: block; margin-top: .12rem; }
     .coordenadas-card .coordenadas-icono { grid-row: span 2; align-self: start; }
     .coordenadas-card h3, .coordenadas-card p { grid-column: 2 / -1; }
     .coordenadas-card label + label { margin-top: 0; }
+    .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .puntos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
     .sidebar { grid-template-columns: 1fr auto; }
@@ -529,6 +579,11 @@ td small { display: block; margin-top: .12rem; }
     .form-actions > * { width: 100%; }
     .login-showcase { min-height: 420px; }
     .beneficios { display: grid; gap: .65rem; }
+    .ruta-config, .ruta-resumen { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dashboard-grid { grid-template-columns: 1fr; }
+    .puntos-grid { grid-template-columns: 1fr; }
+    .ruta-card-acciones > *, .ruta-card-acciones form, .ruta-card-acciones button { width: 100%; }
 }
 @media (max-width: 480px) {
     .sidebar-nav a { padding: .62rem .7rem; font-size: .82rem; }

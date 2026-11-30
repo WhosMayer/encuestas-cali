@@ -75,3 +75,27 @@ function limitesDia(string $fecha): ?array
     }
     return [$dia->format('Y-m-d H:i:s'), $dia->modify('+1 day')->format('Y-m-d H:i:s')];
 }
+
+function validarCargaRuta(mixed $seleccion): array
+{
+    if (!is_array($seleccion)) {
+        return [[], 'Selecciona al menos una solicitud.'];
+    }
+    $ids = array_values(array_unique(array_filter(array_map(
+        static fn (mixed $id): int => filter_var($id, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) ?: 0,
+        $seleccion
+    ))));
+    if (!$ids) {
+        return [[], 'Selecciona al menos una solicitud.'];
+    }
+    if (count($ids) > 20) {
+        return [[], 'Una hoja de ruta admite máximo 20 encuestas.'];
+    }
+    return [$ids, ''];
+}
+
+function fechaRutaValida(string $fecha): bool
+{
+    $dia = DateTimeImmutable::createFromFormat('!Y-m-d', $fecha, new DateTimeZone('America/Bogota'));
+    return $dia !== false && $dia->format('Y-m-d') === $fecha && $fecha >= date('Y-m-d');
+}

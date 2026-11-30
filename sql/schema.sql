@@ -3,12 +3,17 @@ USE encuestas_cali;
 
 CREATE TABLE IF NOT EXISTS puntos (
     comuna TINYINT UNSIGNED PRIMARY KEY,
-    nombre VARCHAR(100) NOT NULL
+    nombre VARCHAR(100) NOT NULL,
+    latitud DECIMAL(9,6) NOT NULL,
+    longitud DECIMAL(9,6) NOT NULL
 );
 
-INSERT IGNORE INTO puntos (comuna, nombre) VALUES
-(1,'Punto Comuna 1'),(6,'Punto Comuna 6'),(7,'Punto Comuna 7'),(13,'Punto Comuna 13'),
-(14,'Punto Comuna 14'),(20,'Punto Comuna 20'),(21,'Punto Comuna 21'),(17,'Oficina principal');
+INSERT INTO puntos (comuna, nombre, latitud, longitud) VALUES
+(1,'Punto Comuna 1',3.469100,-76.562000),(6,'Punto Comuna 6',3.492000,-76.501000),
+(7,'Punto Comuna 7',3.466000,-76.486000),(13,'Punto Comuna 13',3.422000,-76.485000),
+(14,'Punto Comuna 14',3.419000,-76.475000),(20,'Punto Comuna 20',3.414000,-76.549000),
+(21,'Punto Comuna 21',3.426000,-76.463000),(17,'Oficina principal',3.383000,-76.535000)
+ON DUPLICATE KEY UPDATE nombre = VALUES(nombre), latitud = VALUES(latitud), longitud = VALUES(longitud);
 
 CREATE TABLE IF NOT EXISTS usuarios (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -39,4 +44,31 @@ CREATE TABLE IF NOT EXISTS solicitudes (
     INDEX (fecha, id),
     FOREIGN KEY (creado_por) REFERENCES usuarios(id),
     FOREIGN KEY (punto) REFERENCES puntos(comuna)
+);
+
+CREATE TABLE IF NOT EXISTS rutas (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    fecha_ruta DATE NOT NULL,
+    encuestador_id INT UNSIGNED NOT NULL,
+    punto_entrega TINYINT UNSIGNED NOT NULL,
+    creada_por INT UNSIGNED NOT NULL,
+    creada_en DATETIME NOT NULL,
+    entregada_en DATETIME NULL,
+    entregada_por INT UNSIGNED NULL,
+    estado ENUM('generada','entregada') NOT NULL DEFAULT 'generada',
+    INDEX (fecha_ruta, estado),
+    FOREIGN KEY (encuestador_id) REFERENCES usuarios(id),
+    FOREIGN KEY (punto_entrega) REFERENCES puntos(comuna),
+    FOREIGN KEY (creada_por) REFERENCES usuarios(id),
+    FOREIGN KEY (entregada_por) REFERENCES usuarios(id)
+);
+
+CREATE TABLE IF NOT EXISTS ruta_solicitudes (
+    ruta_id INT UNSIGNED NOT NULL,
+    solicitud_id INT UNSIGNED NOT NULL,
+    orden TINYINT UNSIGNED NOT NULL,
+    PRIMARY KEY (ruta_id, solicitud_id),
+    UNIQUE KEY uq_solicitud_asignada (solicitud_id),
+    FOREIGN KEY (ruta_id) REFERENCES rutas(id) ON DELETE CASCADE,
+    FOREIGN KEY (solicitud_id) REFERENCES solicitudes(id)
 );

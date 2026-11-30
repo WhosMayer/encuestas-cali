@@ -1,0 +1,56 @@
+erDiagram
+    PUNTOS ||--o{ USUARIOS : asigna
+    PUNTOS ||--o{ SOLICITUDES : recibe
+    USUARIOS ||--o{ SOLICITUDES : crea
+    USUARIOS ||--o{ RUTAS : encuesta
+    USUARIOS ||--o{ RUTAS : genera
+    PUNTOS ||--o{ RUTAS : entrega
+    RUTAS ||--|{ RUTA_SOLICITUDES : contiene
+    SOLICITUDES ||--o| RUTA_SOLICITUDES : se_asigna
+
+    PUNTOS {
+        tinyint comuna PK
+        varchar nombre
+        decimal latitud
+        decimal longitud
+    }
+    USUARIOS {
+        int id PK
+        varchar usuario UK
+        varchar clave
+        enum rol
+        tinyint punto FK
+    }
+    SOLICITUDES {
+        int id PK
+        varchar nombres
+        varchar apellidos
+        char celular
+        varchar direccion
+        char direccion_hash UK
+        enum zona
+        tinyint comuna
+        varchar barrio
+        varchar corregimiento
+        decimal latitud
+        decimal longitud
+        datetime fecha
+        int creado_por FK
+        tinyint punto FK
+    }
+    RUTAS {
+        int id PK
+        date fecha_ruta
+        int encuestador_id FK
+        tinyint punto_entrega FK
+        int creada_por FK
+        datetime creada_en
+        enum estado
+        datetime entregada_en
+        int entregada_por FK
+    }
+    RUTA_SOLICITUDES {
+        int ruta_id PK,FK
+        int solicitud_id PK,FK,UK
+        tinyint orden
+    }

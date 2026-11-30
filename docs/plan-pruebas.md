@@ -9,6 +9,15 @@
 | F-03 | Seleccionar comuna y barrio | El mapa centra el barrio y coloca un marcador que puede ajustarse |
 | F-04 | Registrar una dirección ya existente con cambios de mayúsculas o signos | El sistema conserva el formulario y rechaza la solicitud duplicada |
 | F-05 | Consultar la bitácora por fecha | Se muestran las solicitudes de todos los puntos para el día seleccionado |
+| F-06 | Abrir el mapa de puntos | Aparecen las comunas 1, 6, 7, 13, 14, 20, 21 y la oficina principal en la 17 |
+| F-07 | Seleccionar 20 solicitudes pendientes | Se crea una hoja sin repetir solicitudes y con orden de visita |
+| F-08 | Intentar seleccionar 21 solicitudes | El sistema rechaza la carga y conserva las solicitudes pendientes |
+| F-09 | Consultar entregas desde ventanilla | Solo aparecen hojas del punto asignado a esa cuenta |
+| F-10 | Confirmar entrega | La hoja cambia de Generada a Entregada y registra fecha y usuario |
+| F-11 | Ingresar como encuestador | Solo se muestran sus propias hojas de ruta |
+| F-12 | Abrir la hoja en PDF | El documento contiene fecha, encuestador, punto y orden de visitas |
+| F-13 | Abrir dashboard como administrador | Se muestran indicadores, mapa, distribución y rutas recientes |
+| F-14 | Generar informe administrativo | El navegador recibe un PDF válido con indicadores y puntos |
 
 ## Pruebas de seguridad
 
@@ -20,6 +29,9 @@
 | S-04 | Inyección de HTML | Registrar caracteres `<script>` en nombres | Los caracteres se muestran como texto mediante escape HTML |
 | S-05 | Contraseña expuesta | Revisar la tabla usuarios | Solo se almacena el hash generado por `password_hash` |
 | S-06 | Doble radicación | Enviar dos veces la misma dirección | La validación y el índice único impiden el segundo registro |
+| S-07 | Asignación repetida | Dos cargas intentan usar la misma solicitud | La transacción y el índice único aceptan solo una |
+| S-08 | Ruta ajena | Encuestador cambia el id de la hoja en la URL | Respuesta sin datos de la ruta no autorizada |
+| S-09 | Entrega desde otro punto | Ventanilla intenta confirmar una hoja de otra comuna | La actualización no se realiza |
 
 ## Pruebas de usabilidad
 
@@ -41,4 +53,12 @@ Cada integrante debe ejecutar una prueba completa sin ayuda y explicar el recorr
 4. Explicar qué controlador, modelo y vista participan.
 5. Registrar fecha, resultado obtenido y observaciones en la tabla de evidencia del informe.
 
-Escenarios sugeridos: ventanilla registra y valida duplicados; enrutador consulta y abre un radicado; un tercer integrante demuestra permisos, CSRF y pruebas automáticas.
+Escenarios sugeridos: ventanilla registra, ubica y entrega una hoja; enrutador crea una carga y demuestra el límite de 20; administrador presenta dashboard, PDF, historial Git y la ejecución automática en Jenkins.
+
+## Matriz individual de la entrega final
+
+| Integrante | Escenario | Evidencia esperada |
+|---|---|---|
+| Mayer Gómez | Dashboard, PDF e integración Jenkins | Indicadores, archivo PDF y ejecución correcta |
+| Santiago Salamanca | Generación de ruta | Hoja creada con solicitudes, fecha, punto y encuestador |
+| Milton Muñoz | Entrega, consulta y seguridad | Cambio de estado, acceso del encuestador y rechazo de URL ajena |
