@@ -415,6 +415,55 @@ td small { display: block; margin-top: .1rem; }
 .punto-card p { margin: .5rem 0; color: var(--texto-secundario); font-size: .8rem; font-variant-numeric: tabular-nums; }
 .punto-card strong { color: var(--azul-800); font-size: .86rem; }
 
+/* Encuestas y calidad */
+textarea {
+    display: block;
+    width: 100%;
+    margin-top: .35rem;
+    padding: .6rem .75rem;
+    color: var(--tinta);
+    background: #fff;
+    border: 1px solid #c3d1da;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 400;
+    resize: vertical;
+}
+textarea:focus { border-color: var(--turquesa-600); outline: 0; box-shadow: 0 0 0 3px rgba(10, 150, 165, .15); }
+textarea[aria-invalid="true"] { border-color: var(--rojo); background: #fff9f9; }
+label small { font-weight: 400; }
+.lista-menores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.2rem; }
+.lista-menores:not(:empty) { margin-top: 1rem; }
+.estado-chip.pendiente { color: #1f5f8b; background: #e4f0f9; }
+.estado-chip.apto { color: #226b4a; background: #e5f6ed; }
+.estado-chip.no_apto { color: #8f2e2e; background: #fdeaea; }
+.titulo-seccion { margin: 1.5rem 0 .75rem; font-size: 1rem; color: var(--texto-secundario); }
+.filtro-estados { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+.filtro-estados a { display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .85rem; color: var(--azul-800); background: #fff; border: 1px solid var(--borde); border-radius: 8px; font-size: .9rem; font-weight: 600; text-decoration: none; }
+.filtro-estados a span { padding: .05rem .45rem; color: var(--texto-secundario); background: #eef3f6; border-radius: 999px; font-size: .78rem; font-variant-numeric: tabular-nums; }
+.filtro-estados a[aria-current="page"] { color: #fff; background: var(--turquesa-700); border-color: var(--turquesa-700); }
+.filtro-estados a[aria-current="page"] span { color: var(--turquesa-700); background: #fff; }
+.verificaciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: .75rem; margin: 0; padding: 1.1rem 1.25rem 1.25rem; list-style: none; }
+.verificaciones li { display: flex; align-items: flex-start; gap: .7rem; }
+.verificaciones li strong, .verificaciones li small { display: block; }
+.verificaciones li small { margin-top: .1rem; font-size: .8rem; }
+.verificacion-icono { display: grid; flex: 0 0 auto; place-items: center; width: 24px; height: 24px; border-radius: 50%; }
+.verificacion-icono svg { width: 14px; height: 14px; }
+.verificaciones .ok .verificacion-icono { color: #fff; background: #2f9e72; }
+.verificaciones .falla .verificacion-icono { color: #fff; background: var(--rojo); }
+.verificaciones .falla strong { color: #8f2e2e; }
+.nota-encuesta { padding: 1.1rem 1.25rem; }
+.nota-encuesta p { margin-top: .4rem; color: var(--tinta); }
+.resultado-publicado { border-left-width: 4px; }
+.resultado-publicado.apto { border-left-color: #2f9e72; }
+.resultado-publicado.no_apto { border-left-color: var(--rojo); }
+.opciones-resultado { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0; padding: 0; border: 0; }
+.opciones-resultado legend { margin-bottom: .4rem; color: var(--azul-900); font-size: .88rem; font-weight: 600; }
+.opcion-resultado { display: inline-flex; align-items: center; gap: .5rem; min-width: 150px; padding: .65rem .9rem; border: 1px solid #c3d1da; border-radius: 8px; cursor: pointer; }
+.opcion-resultado input { width: 18px; min-height: 18px; margin: 0; accent-color: var(--turquesa-700); }
+.opcion-resultado:has(input:checked) { border-color: var(--turquesa-700); background: #eef8f8; }
+.opcion-resultado.no_apto:has(input:checked) { border-color: var(--rojo); background: #fff5f5; }
+
 /* Adaptación */
 @media (max-width: 980px) {
     .app-shell { grid-template-columns: 1fr; }
@@ -440,7 +489,7 @@ td small { display: block; margin-top: .1rem; }
     .sidebar-nav a { flex: 1 0 auto; justify-content: center; }
     #contenido { width: min(100% - 1.5rem, 640px); margin: 1.25rem auto 3rem; }
     .cabecera-pagina { align-items: flex-start; flex-direction: column; gap: 1rem; }
-    .campos { grid-template-columns: 1fr; }
+    .campos, .lista-menores { grid-template-columns: 1fr; }
     .filtro-card { grid-template-columns: 1fr; }
     .filtro-card button { width: 100%; }
     .ficha { grid-template-columns: 1fr; }

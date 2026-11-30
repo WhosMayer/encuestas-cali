@@ -9,7 +9,7 @@
         <article class="ruta-card">
             <div class="ruta-card-top"><span class="radicado-numero">Hoja #<?= e($fila['id']) ?></span><span class="estado-chip <?= e($fila['estado']) ?>"><?= e(ucfirst($fila['estado'])) ?></span></div>
             <h2><?= e($fila['fecha_ruta']) ?></h2><p><?= e($fila['punto_nombre']) ?></p>
-            <dl><div><dt>Carga</dt><dd><?= e($fila['total']) ?>/20 encuestas</dd></div><div><dt>Entrega</dt><dd><?= e($fila['entregada_en'] ?: 'Pendiente') ?></dd></div></dl>
+            <dl><div><dt>Diligenciadas</dt><dd><?= e($fila['diligenciadas']) ?> de <?= e($fila['total']) ?></dd></div><div><dt>Entrega</dt><dd><?= e($fila['entregada_en'] ?: 'Pendiente') ?></dd></div></dl>
             <div class="ruta-card-acciones"><a class="boton-principal" href="?vista=ruta&amp;id=<?= e($fila['id']) ?>">Abrir hoja</a></div>
         </article>
     <?php endforeach; ?>

@@ -31,6 +31,28 @@ for ($i = 1; $i <= 20; $i++) {
 }
 $pdfLargo = PdfSimple::crear('Hoja de ruta', array_merge(array_fill(0, 8, 'Encabezado'), $visitasLargas));
 
+$hoy = '2026-11-30';
+$encuestaValida = [
+    'nombre_jefe' => 'Persona Prueba', 'documento_jefe' => '1234567890', 'nacimiento_jefe' => '1980-05-10',
+    'personas_hogar' => '4', 'menores' => '2', 'nacimiento_menores' => ['2015-02-01', '2020-07-15'],
+    'vivienda' => 'arriendo', 'estrato' => '2', 'ocupacion' => 'independiente', 'ingresos' => '1500000',
+];
+[$encuestaOk, $erroresEncuesta] = validarEncuesta($encuestaValida, $hoy);
+[, $menorAdulto] = validarEncuesta(array_replace($encuestaValida, ['nacimiento_menores' => ['2015-02-01', '2007-01-01']]), $hoy);
+[, $jefeMenor] = validarEncuesta(array_replace($encuestaValida, ['nacimiento_jefe' => '2012-01-01']), $hoy);
+[, $menoresDeMas] = validarEncuesta(array_replace($encuestaValida, ['personas_hogar' => '2']), $hoy);
+[, $faltanFechas] = validarEncuesta(array_replace($encuestaValida, ['nacimiento_menores' => ['2015-02-01']]), $hoy);
+[, $sinResponder] = validarEncuesta(array_replace($encuestaValida, ['ocupacion' => '', 'estrato' => '']), $hoy);
+[, $noAptoSinMotivo] = validarCalificacion(['resultado' => 'no_apto', 'observacion_calidad' => ' ']);
+[$aptoOk, $errorApto] = validarCalificacion(['resultado' => 'apto']);
+$encuestaGuardada = $encuestaOk + [
+    'realizada_en' => '2026-11-30 10:00:00', 'encuestador' => 'encuestador', 'zona' => 'urbana', 'comuna' => '17',
+    'barrio' => 'El Ingenio', 'corregimiento' => null,
+    'menores_lista' => [['fecha_nacimiento' => '2015-02-01'], ['fecha_nacimiento' => '2020-07-15']],
+];
+$verificacionOk = array_column(verificarEncuesta($encuestaGuardada), 1);
+$verificacionBarrio = array_column(verificarEncuesta(array_replace($encuestaGuardada, ['comuna' => '1'])), 1);
+
 function xrefValido(string $pdf): bool
 {
     if (!preg_match('/startxref\n(\d+)\n%%EOF$/D', $pdf, $coincidencia)) {
@@ -65,6 +87,16 @@ $pruebas = [
     'El PDF de una ruta larga usa varias páginas sin perder visitas' =>
         str_contains($pdfLargo, '/Count 2') && str_contains($pdfLargo, '(20. #20 - ')
         && str_contains($pdfLargo, "P\xE1gina 2 de 2") && xrefValido($pdfLargo),
+    'Acepta una encuesta completa y coherente' => !$erroresEncuesta && count($encuestaOk['nacimiento_menores']) === 2,
+    'Rechaza un menor que ya cumplió 18 años' => isset($menorAdulto['nacimiento_menores']),
+    'Rechaza un jefe de hogar menor de edad' => isset($jefeMenor['nacimiento_jefe']),
+    'Rechaza más menores que personas del hogar' => isset($menoresDeMas['menores']),
+    'Exige la fecha de nacimiento de cada menor' => isset($faltanFechas['nacimiento_menores']),
+    'Rechaza preguntas sin responder' => isset($sinResponder['ocupacion'], $sinResponder['estrato']),
+    'Exige observación para un resultado no apto' => $noAptoSinMotivo !== '',
+    'Acepta un resultado apto' => $errorApto === '' && $aptoOk['resultado'] === 'apto',
+    'Verificación de calidad sin errores en una encuesta correcta' => !in_array(false, $verificacionOk, true),
+    'Verificación de calidad detecta un barrio de otra comuna' => $verificacionBarrio[1] === false,
 ];
 foreach ($pruebas as $nombre => $ok) {
     if (!$ok) {

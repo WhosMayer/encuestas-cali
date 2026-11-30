@@ -19,7 +19,7 @@ $vistasPrincipales = [
     'administrador' => 'dashboard',
     'ventanilla' => 'radicar',
     'encuestador' => 'mis-rutas',
-    'calidad' => 'puntos',
+    'calidad' => 'calidad',
     'enrutador' => 'bitacora',
 ];
 $vistaPrincipal = $vistasPrincipales[$rol] ?? 'puntos';
@@ -30,7 +30,7 @@ $vistaPrincipal = $vistasPrincipales[$rol] ?? 'puntos';
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Encuestas Cali</title>
-    <link rel="stylesheet" href="estilos.css?v=6">
+    <link rel="stylesheet" href="estilos.css?v=7">
     <?php if (in_array($pantalla, ['radicar', 'dashboard', 'puntos'], true)): ?>
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
         <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
@@ -41,6 +41,10 @@ $vistaPrincipal = $vistasPrincipales[$rol] ?? 'puntos';
         <script src="puntos.js" defer></script>
     <?php elseif ($pantalla === 'rutas'): ?>
         <script src="rutas.js" defer></script>
+    <?php elseif ($pantalla === 'encuesta'): ?>
+        <script src="encuesta.js" defer></script>
+    <?php elseif ($pantalla === 'revisar'): ?>
+        <script src="revisar.js" defer></script>
     <?php endif; ?>
 </head>
 <body>
@@ -80,9 +84,14 @@ $vistaPrincipal = $vistasPrincipales[$rol] ?? 'puntos';
                         <span>Hojas de ruta</span>
                     </a>
                 <?php elseif ($rol === 'encuestador'): ?>
-                    <a href="?vista=mis-rutas" <?= in_array($pantalla, ['mis-rutas', 'ruta'], true) ? 'aria-current="page"' : '' ?>>
+                    <a href="?vista=mis-rutas" <?= in_array($pantalla, ['mis-rutas', 'ruta', 'encuesta'], true) ? 'aria-current="page"' : '' ?>>
                         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>
                         <span>Mis rutas</span>
+                    </a>
+                <?php elseif ($rol === 'calidad'): ?>
+                    <a href="?vista=calidad" <?= in_array($pantalla, ['calidad', 'revisar'], true) ? 'aria-current="page"' : '' ?>>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>
+                        <span>Revisión de encuestas</span>
                     </a>
                 <?php endif; ?>
                 <a href="?vista=puntos" <?= $pantalla === 'puntos' ? 'aria-current="page"' : '' ?>>

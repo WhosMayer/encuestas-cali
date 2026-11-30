@@ -18,12 +18,21 @@
     <section class="tabla-card">
         <div class="tabla-cabecera"><div><h2>Orden de visitas</h2><p>Datos de control y contacto para el recorrido.</p></div></div>
         <div class="tabla"><table>
-            <thead><tr><th>Orden</th><th>Radicado</th><th>Persona</th><th>Celular</th><th>Dirección</th><th>Sector</th><th>Coordenadas</th></tr></thead>
+            <thead><tr><th>Orden</th><th>Radicado</th><th>Persona</th><th>Celular</th><th>Dirección</th><th>Sector</th><th>Coordenadas</th><th>Encuesta</th></tr></thead>
             <tbody><?php foreach ($ruta['solicitudes'] as $fila): ?><tr>
                 <td><strong><?= e($fila['orden']) ?></strong></td><td>#<?= e($fila['id']) ?></td>
                 <td><?= e($fila['nombres'] . ' ' . $fila['apellidos']) ?></td><td><?= e($fila['celular']) ?></td>
                 <td><?= e($fila['direccion']) ?></td><td><?= e($fila['barrio'] ?: $fila['corregimiento']) ?></td>
                 <td><span class="coordenada-tabla"><?= e($fila['latitud']) ?><br><?= e($fila['longitud']) ?></span></td>
+                <td>
+                    <?php if ($fila['encuesta_estado']): ?>
+                        <span class="estado-chip <?= e($fila['encuesta_estado']) ?>"><?= e(['pendiente' => 'En revisión', 'apto' => 'Apto', 'no_apto' => 'No apto'][$fila['encuesta_estado']]) ?></span>
+                    <?php elseif ($rol === 'encuestador' && $ruta['estado'] === 'entregada'): ?>
+                        <a class="ver-detalle" href="?vista=encuesta&amp;solicitud=<?= e($fila['id']) ?>">Diligenciar</a>
+                    <?php else: ?>
+                        <small><?= $ruta['estado'] === 'entregada' ? 'Sin diligenciar' : 'Hoja sin entregar' ?></small>
+                    <?php endif; ?>
+                </td>
             </tr><?php endforeach; ?></tbody>
         </table></div>
     </section>

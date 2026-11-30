@@ -104,10 +104,12 @@ final class Ruta
     {
         $consulta = conectar()->prepare(
             "SELECT r.id, r.fecha_ruta, r.estado, r.creada_en, r.entregada_en,
-                    u.usuario AS encuestador, p.nombre AS punto_nombre, COUNT(rs.solicitud_id) AS total
+                    u.usuario AS encuestador, p.nombre AS punto_nombre, COUNT(rs.solicitud_id) AS total,
+                    COUNT(e.id) AS diligenciadas
              FROM rutas r JOIN usuarios u ON u.id = r.encuestador_id
              JOIN puntos p ON p.comuna = r.punto_entrega
              LEFT JOIN ruta_solicitudes rs ON rs.ruta_id = r.id
+             LEFT JOIN encuestas e ON e.solicitud_id = rs.solicitud_id
              WHERE r.encuestador_id = ? GROUP BY r.id ORDER BY r.fecha_ruta DESC, r.id DESC"
         );
         $consulta->execute([$encuestador]);
@@ -132,8 +134,9 @@ final class Ruta
         }
         $items = $db->prepare(
             "SELECT rs.orden, s.id, s.nombres, s.apellidos, s.celular, s.direccion, s.zona,
-                    s.comuna, s.barrio, s.corregimiento, s.latitud, s.longitud
+                    s.comuna, s.barrio, s.corregimiento, s.latitud, s.longitud, e.estado AS encuesta_estado
              FROM ruta_solicitudes rs JOIN solicitudes s ON s.id = rs.solicitud_id
+             LEFT JOIN encuestas e ON e.solicitud_id = s.id
              WHERE rs.ruta_id = ? ORDER BY rs.orden"
         );
         $items->execute([$id]);

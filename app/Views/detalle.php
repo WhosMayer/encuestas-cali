@@ -5,7 +5,10 @@
             <h1>Detalle de la solicitud</h1>
             <p>Información completa del registro seleccionado.</p>
         </div>
-        <span class="estado-chip entregada">Registrado</span>
+        <?php $estadoEncuesta = $detalle['encuesta_estado'] ?? null; ?>
+        <span class="estado-chip <?= e($estadoEncuesta ?? 'generada') ?>"><?= e(
+            ['pendiente' => 'Encuesta en revisión', 'apto' => 'Resultado: apto', 'no_apto' => 'Resultado: no apto'][$estadoEncuesta] ?? 'Sin encuesta'
+        ) ?></span>
     </div>
     <section class="detalle-card">
         <div class="detalle-identidad">

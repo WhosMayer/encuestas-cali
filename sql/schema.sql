@@ -72,3 +72,37 @@ CREATE TABLE IF NOT EXISTS ruta_solicitudes (
     FOREIGN KEY (ruta_id) REFERENCES rutas(id) ON DELETE CASCADE,
     FOREIGN KEY (solicitud_id) REFERENCES solicitudes(id)
 );
+
+CREATE TABLE IF NOT EXISTS encuestas (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    solicitud_id INT UNSIGNED NOT NULL,
+    encuestador_id INT UNSIGNED NOT NULL,
+    realizada_en DATETIME NOT NULL,
+    nombre_jefe VARCHAR(160) NOT NULL,
+    documento_jefe VARCHAR(12) NOT NULL,
+    nacimiento_jefe DATE NOT NULL,
+    personas_hogar TINYINT UNSIGNED NOT NULL,
+    menores TINYINT UNSIGNED NOT NULL,
+    vivienda ENUM('propia','arriendo','familiar','otra') NOT NULL,
+    estrato TINYINT UNSIGNED NOT NULL,
+    ocupacion ENUM('empleado','independiente','desempleado','pensionado','hogar') NOT NULL,
+    ingresos INT UNSIGNED NOT NULL,
+    observaciones VARCHAR(500) NULL,
+    estado ENUM('pendiente','apto','no_apto') NOT NULL DEFAULT 'pendiente',
+    revisada_por INT UNSIGNED NULL,
+    revisada_en DATETIME NULL,
+    observacion_calidad VARCHAR(500) NULL,
+    UNIQUE KEY uq_encuesta_solicitud (solicitud_id),
+    INDEX (estado, realizada_en),
+    FOREIGN KEY (solicitud_id) REFERENCES solicitudes(id),
+    FOREIGN KEY (encuestador_id) REFERENCES usuarios(id),
+    FOREIGN KEY (revisada_por) REFERENCES usuarios(id)
+);
+
+CREATE TABLE IF NOT EXISTS encuesta_menores (
+    encuesta_id INT UNSIGNED NOT NULL,
+    orden TINYINT UNSIGNED NOT NULL,
+    fecha_nacimiento DATE NOT NULL,
+    PRIMARY KEY (encuesta_id, orden),
+    FOREIGN KEY (encuesta_id) REFERENCES encuestas(id) ON DELETE CASCADE
+);

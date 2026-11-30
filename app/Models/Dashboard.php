@@ -20,6 +20,15 @@ final class Dashboard
             'encuestadores' => (int) $db->query("SELECT COUNT(*) FROM usuarios WHERE rol = 'encuestador'")->fetchColumn(),
             'urbanas' => (int) $db->query("SELECT COUNT(*) FROM solicitudes WHERE zona = 'urbana'")->fetchColumn(),
             'rurales' => (int) $db->query("SELECT COUNT(*) FROM solicitudes WHERE zona = 'rural'")->fetchColumn(),
+            'encuestas' => (int) $db->query('SELECT COUNT(*) FROM encuestas')->fetchColumn(),
+            'en_revision' => (int) $db->query("SELECT COUNT(*) FROM encuestas WHERE estado = 'pendiente'")->fetchColumn(),
+            'aptas' => (int) $db->query("SELECT COUNT(*) FROM encuestas WHERE estado = 'apto'")->fetchColumn(),
+            'no_aptas' => (int) $db->query("SELECT COUNT(*) FROM encuestas WHERE estado = 'no_apto'")->fetchColumn(),
+            // Resultados publicados dentro de los 15 días calendario desde la radicación.
+            'a_tiempo' => (int) $db->query(
+                "SELECT COUNT(*) FROM encuestas e JOIN solicitudes s ON s.id = e.solicitud_id
+                 WHERE e.estado <> 'pendiente' AND DATEDIFF(DATE(e.revisada_en), DATE(s.fecha)) <= 15"
+            )->fetchColumn(),
         ];
     }
 

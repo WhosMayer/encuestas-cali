@@ -7,6 +7,10 @@ erDiagram
     PUNTOS ||--o{ RUTAS : entrega
     RUTAS ||--|{ RUTA_SOLICITUDES : contiene
     SOLICITUDES ||--o| RUTA_SOLICITUDES : se_asigna
+    SOLICITUDES ||--o| ENCUESTAS : se_diligencia
+    USUARIOS ||--o{ ENCUESTAS : diligencia
+    USUARIOS ||--o{ ENCUESTAS : revisa
+    ENCUESTAS ||--o{ ENCUESTA_MENORES : registra
 
     PUNTOS {
         tinyint comuna PK
@@ -53,4 +57,29 @@ erDiagram
         int ruta_id PK,FK
         int solicitud_id PK,FK,UK
         tinyint orden
+    }
+    ENCUESTAS {
+        int id PK
+        int solicitud_id FK,UK
+        int encuestador_id FK
+        datetime realizada_en
+        varchar nombre_jefe
+        varchar documento_jefe
+        date nacimiento_jefe
+        tinyint personas_hogar
+        tinyint menores
+        enum vivienda
+        tinyint estrato
+        enum ocupacion
+        int ingresos
+        varchar observaciones
+        enum estado
+        int revisada_por FK
+        datetime revisada_en
+        varchar observacion_calidad
+    }
+    ENCUESTA_MENORES {
+        int encuesta_id PK,FK
+        tinyint orden PK
+        date fecha_nacimiento
     }

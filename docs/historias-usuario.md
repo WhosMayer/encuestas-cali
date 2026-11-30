@@ -54,6 +54,18 @@ Como administrador quiero ver indicadores resumidos para analizar atención, asi
 
 **Criterios de aceptación:** destaca las solicitudes que superan el plazo de 15 días; presenta tarjetas de indicadores, solicitudes por punto de atención, distribución urbana/rural, mapa de puntos y rutas recientes.
 
+## HU-10 - Levantamiento digital de la encuesta
+
+Como encuestador quiero diligenciar la encuesta en el sistema durante la visita para no depender del formato impreso.
+
+**Criterios de aceptación:** solo se puede diligenciar una visita de una hoja propia ya entregada en el punto; todas las preguntas son obligatorias; el encuestador queda registrado automáticamente; la edad de cada menor se calcula con su fecha de nacimiento y se rechaza un menor de 18 años o más, un jefe de hogar menor de edad o más menores que personas del hogar; una solicitud tiene una sola encuesta.
+
+## HU-11 - Revisión de calidad y resultado oficial
+
+Como integrante de calidad quiero revisar cada encuesta y publicar el resultado oficial (apto o no apto) para dar respuesta al usuario dentro del plazo.
+
+**Criterios de aceptación:** bandeja por estado con las más antiguas primero y los días desde la radicación; verificación automática de encuestador, barrio o corregimiento, mayoría de edad del jefe, edades de menores y preguntas respondidas; el resultado no apto exige observación; el resultado se publica una sola vez y registra quién y cuándo; el dashboard muestra el porcentaje de resultados publicados en 15 días o menos.
+
 ## Requerimientos no funcionales
 
 - **Seguridad:** sesiones HTTP-only, CSRF, consultas preparadas, control por rol y escape HTML.

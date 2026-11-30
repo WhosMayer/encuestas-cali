@@ -10,7 +10,7 @@
 
 ## Product backlog
 
-El backlog está compuesto por las nueve historias de usuario documentadas en `historias-usuario.md`. Se priorizó primero el acceso, radicación, georreferenciación y bitácora; después puntos, rutas, entrega, PDF y dashboard.
+El backlog está compuesto por las once historias de usuario documentadas en `historias-usuario.md`. Se priorizó primero el acceso, radicación, georreferenciación y bitácora; después puntos, rutas, entrega, PDF y dashboard.
 
 ## Fases y eventos
 
@@ -31,12 +31,18 @@ El backlog está compuesto por las nueve historias de usuario documentadas en `h
 - HU-05 a HU-09.
 - Resultado: puntos estáticos, hojas de ruta, entrega, consulta del encuestador, PDF y dashboard.
 
+### Sprint 3 - Levantamiento y calidad
+
+- HU-10 y HU-11.
+- Resultado: encuesta digital con validaciones que eliminan los errores del formato impreso, bandeja de calidad, verificación automática y publicación del resultado oficial apto o no apto.
+- Indicador nuevo: porcentaje de resultados publicados dentro del plazo de 15 días.
+
 ### Ajustes de cierre
 
 - La hoja de ruta en PDF pasa a varias páginas para no perder visitas en cargas de 20 con direcciones largas.
 - Interfaz más sobria: acceso visible en celular, menos decoración y dashboard centrado en el plazo de 15 días.
 - Contador de selección al armar la hoja de ruta.
-- Prueba automática nueva para el PDF de varias páginas (13 comprobaciones en total).
+- Pruebas automáticas nuevas para el PDF de varias páginas, la encuesta y la revisión de calidad (23 comprobaciones en total).
 
 ### Revisión
 

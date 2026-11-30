@@ -41,6 +41,19 @@ $maximo = max([1, ...array_map('intval', array_column($puntos, 'solicitudes'))])
     <article class="kpi-card"><small>Encuestadores</small><strong><?= e($metricas['encuestadores']) ?></strong></article>
 </section>
 
+<?php
+$publicadas = $metricas['aptas'] + $metricas['no_aptas'];
+$pctATiempo = $publicadas ? (int) round($metricas['a_tiempo'] * 100 / $publicadas) : null;
+?>
+<h2 class="titulo-seccion">Encuestas y calidad</h2>
+<section class="kpi-grid" aria-label="Indicadores de encuestas y calidad">
+    <article class="kpi-card"><small>Encuestas diligenciadas</small><strong><?= e($metricas['encuestas']) ?></strong></article>
+    <article class="kpi-card"><small>En revisión de calidad</small><strong><?= e($metricas['en_revision']) ?></strong></article>
+    <article class="kpi-card"><small>Resultado apto</small><strong><?= e($metricas['aptas']) ?></strong></article>
+    <article class="kpi-card"><small>Resultado no apto</small><strong><?= e($metricas['no_aptas']) ?></strong></article>
+    <article class="kpi-card"><small>Publicados en 15 días o menos</small><strong><?= $pctATiempo === null ? '—' : e($pctATiempo) . '%' ?></strong><span><?= e($metricas['a_tiempo']) ?> de <?= e($publicadas) ?> resultados</span></article>
+</section>
+
 <section class="dashboard-grid">
     <article class="tabla-card">
         <div class="tabla-cabecera"><div><h2>Solicitudes por punto de atención</h2><p>Total radicado en cada punto, de mayor a menor.</p></div></div>

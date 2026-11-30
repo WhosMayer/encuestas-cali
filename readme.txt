@@ -30,6 +30,7 @@ ENCUESTAS_DB_PASSWORD. Usa public como raíz del servidor web.
 Si actualizas una instalación anterior, ejecuta una vez:
    & C:/xampp/php/php.exe scripts/migrar-direcciones.php
    & C:/xampp/php/php.exe scripts/migrar-entrega-final.php
+   & C:/xampp/php/php.exe scripts/migrar-calidad.php
 La migración conserva los registros históricos y activa el bloqueo de nuevas
 direcciones repetidas. El formulario desactiva el autocompletado para impedir que
 el navegador inserte un correo guardado en nombres o dirección.
@@ -41,12 +42,17 @@ Jenkinsfile. El agente necesita Git y PHP con mbstring. El pipeline comprueba
 sintaxis y reglas de validación sin necesitar una base de datos.
 
 Módulos de la entrega final:
-- Administrador: dashboard e informe PDF.
+- Administrador: dashboard (plazo de 15 días, rutas, encuestas y calidad) e informe PDF.
 - Ventanilla: radicación y entrega de hojas de ruta del punto asignado.
 - Enrutador: bitácora y generación de cargas de hasta 20 encuestas.
-- Encuestador: consulta y PDF de sus hojas de ruta.
-- Calidad: acceso por perfil y consulta de puntos de atención.
+- Encuestador: consulta y PDF de sus hojas de ruta, y encuesta digital de cada
+  visita una vez la ventanilla le entrega la hoja.
+- Calidad: bandeja de encuestas, verificación automática y publicación del
+  resultado oficial (apto o no apto, con observación obligatoria si no es apto).
 - Todos los perfiles: mapa con los ocho puntos fijos requeridos.
+
+Flujo completo: ventanilla radica -> enrutador arma la hoja -> ventanilla la
+entrega -> encuestador diligencia la encuesta -> calidad publica el resultado.
 
 Documentación final:
 - Historias de usuario: docs/historias-usuario.md

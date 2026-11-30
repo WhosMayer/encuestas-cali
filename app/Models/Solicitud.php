@@ -44,8 +44,10 @@ final class Solicitud
     {
         $consulta = conectar()->prepare(
             'SELECT s.id, s.fecha, s.nombres, s.apellidos, s.celular, s.direccion,
-                    s.comuna, s.barrio, s.corregimiento, s.latitud, s.longitud, p.nombre AS punto_nombre
-             FROM solicitudes s JOIN puntos p ON p.comuna = s.punto WHERE s.id = ?'
+                    s.comuna, s.barrio, s.corregimiento, s.latitud, s.longitud, p.nombre AS punto_nombre,
+                    e.estado AS encuesta_estado, e.revisada_en
+             FROM solicitudes s JOIN puntos p ON p.comuna = s.punto
+             LEFT JOIN encuestas e ON e.solicitud_id = s.id WHERE s.id = ?'
         );
         $consulta->execute([$id]);
         return $consulta->fetch() ?: null;

@@ -47,7 +47,22 @@
 
 ## Pruebas automáticas
 
-`ci/check.php` revisa la sintaxis de todos los archivos PHP y ejecuta 13 comprobaciones sin base de datos: ocho de reglas de solicitud, territorio, fechas y direcciones; dos del límite de 20 solicitudes; una de fecha de ruta; y dos de PDF (documento válido con tabla de referencias correcta, y hoja de ruta larga en varias páginas sin perder visitas). Jenkins ejecuta el mismo script en cada integración.
+`ci/check.php` revisa la sintaxis de todos los archivos PHP y ejecuta 23 comprobaciones sin base de datos: ocho de reglas de solicitud, territorio, fechas y direcciones; dos del límite de 20 solicitudes; una de fecha de ruta; dos de PDF (documento válido con tabla de referencias correcta, y hoja de ruta larga en varias páginas sin perder visitas); y diez de encuesta y calidad (encuesta coherente, menor de 18 años o más, jefe menor de edad, más menores que personas, fechas faltantes, preguntas sin responder, no apto sin observación, apto válido y verificación automática correcta o con barrio de otra comuna). Jenkins ejecuta el mismo script en cada integración.
+
+## Pruebas de encuesta y calidad
+
+| Código | Escenario | Resultado esperado |
+|---|---|---|
+| F-15 | Encuestador abre una visita de una hoja aún no entregada | Mensaje "La hoja de ruta aún no ha sido entregada" y vuelve a sus rutas |
+| F-16 | Encuestador envía un menor con 19 años, un jefe menor de edad o preguntas vacías | El sistema muestra el error, conserva los datos y no guarda |
+| F-17 | Encuestador envía una encuesta completa | Pasa a "En revisión" en la hoja y aparece en la bandeja de calidad |
+| F-18 | Encuestador intenta diligenciar dos veces la misma visita | Mensaje "Esta visita ya tiene una encuesta registrada" |
+| F-19 | Calidad marca no apto sin observación | El sistema exige la observación y no publica |
+| F-20 | Calidad publica apto o no apto | Se registra revisor y fecha; no se puede cambiar después |
+| F-21 | Administrador abre el dashboard | Muestra encuestas, en revisión, aptas, no aptas y porcentaje publicado en 15 días o menos |
+| S-10 | Encuestador abre `?vista=calidad` o `?vista=revisar` | Respuesta 403 |
+
+Resultado de la ejecución del 30 de noviembre de 2026 en una base de prueba aislada: F-15 a F-21 y S-10 se comportaron como se esperaba.
 
 ## Prueba individual
 
