@@ -11,19 +11,19 @@ final class EncuestasController
             'administrador' => 'dashboard',
             'ventanilla' => 'radicar',
             'encuestador' => 'mis-rutas',
-            'calidad' => 'inicio',
+            'calidad' => 'puntos',
             'enrutador' => 'bitacora',
         ];
         $permitidasPorRol = [
-            'administrador' => ['inicio', 'dashboard', 'puntos', 'informe', 'ruta', 'ruta-pdf'],
-            'ventanilla' => ['inicio', 'radicar', 'entregas', 'puntos', 'ruta', 'ruta-pdf'],
-            'encuestador' => ['inicio', 'mis-rutas', 'puntos', 'ruta', 'ruta-pdf'],
-            'calidad' => ['inicio', 'puntos'],
-            'enrutador' => ['inicio', 'bitacora', 'detalle', 'rutas', 'puntos', 'ruta', 'ruta-pdf'],
+            'administrador' => ['dashboard', 'puntos', 'informe', 'ruta', 'ruta-pdf'],
+            'ventanilla' => ['radicar', 'entregas', 'puntos', 'ruta', 'ruta-pdf'],
+            'encuestador' => ['mis-rutas', 'puntos', 'ruta', 'ruta-pdf'],
+            'calidad' => ['puntos'],
+            'enrutador' => ['bitacora', 'detalle', 'rutas', 'puntos', 'ruta', 'ruta-pdf'],
         ];
-        $modulo = $modulos[$rol] ?? 'inicio';
+        $modulo = $modulos[$rol] ?? 'puntos';
         $pantalla = $usuario ? ($_GET['vista'] ?? $modulo) : 'acceso';
-        $permitidas = $usuario ? ($permitidasPorRol[$rol] ?? ['inicio']) : ['acceso'];
+        $permitidas = $usuario ? ($permitidasPorRol[$rol] ?? ['puntos']) : ['acceso'];
 
         $datos = $errores = $solicitudes = $rutas = $pendientes = $encuestadores = $puntos = [];
         $metricas = [];
@@ -36,7 +36,7 @@ final class EncuestasController
 
         if (!in_array($pantalla, $permitidas, true)) {
             http_response_code(403);
-            $pantalla = $usuario ? 'inicio' : 'acceso';
+            $pantalla = $usuario ? $modulo : 'acceso';
             $mensaje = 'Tu perfil no tiene acceso a esa pantalla.';
         }
 
@@ -131,7 +131,7 @@ final class EncuestasController
                 if (!$ruta || !$this->puedeVerRuta($ruta, $usuario)) {
                     http_response_code(404);
                     $mensaje = 'No encontramos esa hoja de ruta o no tienes permiso para verla.';
-                    $pantalla = 'inicio';
+                    $pantalla = $modulo;
                     $ruta = null;
                 } elseif ($pantalla === 'ruta-pdf') {
                     $this->enviarPdfRuta($ruta);

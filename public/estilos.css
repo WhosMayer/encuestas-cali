@@ -304,7 +304,7 @@ button:hover, .accion:hover, .boton-principal:hover, .boton-secundario:hover { t
 .boton-secundario { color: var(--azul-800); background: #fff; border: 1px solid #b9cbd5; }
 .boton-secundario:hover { background: #f5f8fa; border-color: #8ca7b6; }
 
-/* Inicio */
+/* Tarjetas compartidas */
 .bienvenida { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.7rem; }
 .bienvenida > div > p:last-child, .cabecera-pagina > div > p:last-child { margin-top: .55rem; color: var(--texto-secundario); }
 .estado-sistema, .estado-radicado {

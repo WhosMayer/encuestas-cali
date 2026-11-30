@@ -1,6 +1,6 @@
 <div class="cabecera-pagina">
     <div>
-        <p class="miga">Inicio <span>/</span> Bitácora</p>
+        <p class="miga">Panel <span>/</span> Bitácora</p>
         <h1>Bitácora diaria</h1>
         <p>Consulta las solicitudes registradas por todos los puntos de atención.</p>
     </div>

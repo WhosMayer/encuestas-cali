@@ -1,5 +1,5 @@
 <div class="cabecera-pagina">
-    <div><p class="miga">Inicio <span>/</span> Dashboard</p><h1>Dashboard administrativo</h1><p>Indicadores de atención, asignación y entrega de rutas.</p></div>
+    <div><p class="miga">Panel <span>/</span> Dashboard</p><h1>Dashboard administrativo</h1><p>Indicadores de atención, asignación y entrega de rutas.</p></div>
     <a class="boton-principal" href="?vista=informe" target="_blank">Generar informe PDF</a>
 </div>
 

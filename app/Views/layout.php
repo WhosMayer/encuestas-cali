@@ -16,7 +16,14 @@ if ($mensaje) {
 $nombreRol = $rol ? ucfirst((string) $rol) : '';
 $inicialRol = $nombreRol !== '' ? mb_strtoupper(mb_substr($nombreRol, 0, 1)) : 'E';
 $fechaActual = new DateTimeImmutable('now', new DateTimeZone('America/Bogota'));
-$vistaInicio = $rol === 'administrador' ? 'dashboard' : 'inicio';
+$vistasPrincipales = [
+    'administrador' => 'dashboard',
+    'ventanilla' => 'radicar',
+    'encuestador' => 'mis-rutas',
+    'calidad' => 'puntos',
+    'enrutador' => 'bitacora',
+];
+$vistaPrincipal = $vistasPrincipales[$rol] ?? 'puntos';
 ?>
 <!doctype html>
 <html lang="es">
@@ -39,7 +46,7 @@ $vistaInicio = $rol === 'administrador' ? 'dashboard' : 'inicio';
 <?php if ($usuario): ?>
     <div class="app-shell">
         <aside class="sidebar">
-            <a class="marca" href="?vista=<?= e($vistaInicio) ?>">
+            <a class="marca" href="?vista=<?= e($vistaPrincipal) ?>">
                 <span class="marca-icono" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
                 </span>
@@ -48,11 +55,12 @@ $vistaInicio = $rol === 'administrador' ? 'dashboard' : 'inicio';
 
             <p class="menu-etiqueta">Menú principal</p>
             <nav class="sidebar-nav" aria-label="Navegación principal">
-                <a href="?vista=<?= e($vistaInicio) ?>" <?= $pantalla === $vistaInicio ? 'aria-current="page"' : '' ?>>
-                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 3l9 8"/><path d="M5 10v11h14V10M9 21v-6h6v6"/></svg>
-                    <span>Inicio</span>
-                </a>
-                <?php if ($rol === 'ventanilla'): ?>
+                <?php if ($rol === 'administrador'): ?>
+                    <a href="?vista=dashboard" <?= $pantalla === 'dashboard' ? 'aria-current="page"' : '' ?>>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 13h6V4H4zM14 20h6V11h-6zM4 20h6v-3H4zM14 7h6V4h-6z"/></svg>
+                        <span>Dashboard</span>
+                    </a>
+                <?php elseif ($rol === 'ventanilla'): ?>
                     <a href="?vista=radicar" <?= $pantalla === 'radicar' ? 'aria-current="page"' : '' ?>>
                         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
                         <span>Radicar solicitud</span>

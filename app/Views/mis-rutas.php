@@ -1,5 +1,5 @@
 <div class="cabecera-pagina">
-    <div><p class="miga">Inicio <span>/</span> Mis rutas</p><h1>Mis hojas de ruta</h1><p>Consulta las cargas asignadas y abre el PDF para el recorrido.</p></div>
+    <div><p class="miga">Panel <span>/</span> Mis rutas</p><h1>Mis hojas de ruta</h1><p>Consulta las cargas asignadas y abre el PDF para el recorrido.</p></div>
     <span class="punto-badge"><?= count($rutas) ?> hojas asignadas</span>
 </div>
 

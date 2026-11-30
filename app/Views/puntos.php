@@ -1,5 +1,5 @@
 <div class="cabecera-pagina">
-    <div><p class="miga">Inicio <span>/</span> Puntos</p><h1>Puntos de atención</h1><p>Los ocho puntos fijos requeridos para la operación en Santiago de Cali.</p></div>
+    <div><p class="miga">Panel <span>/</span> Puntos</p><h1>Puntos de atención</h1><p>Los ocho puntos fijos requeridos para la operación en Santiago de Cali.</p></div>
     <span class="punto-badge">8 ubicaciones</span>
 </div>
 

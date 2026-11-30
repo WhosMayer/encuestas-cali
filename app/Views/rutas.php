@@ -1,6 +1,6 @@
 <div class="cabecera-pagina">
     <div>
-        <p class="miga">Inicio <span>/</span> Hojas de ruta</p>
+        <p class="miga">Panel <span>/</span> Hojas de ruta</p>
         <h1>Generar hoja de ruta</h1>
         <p>Asigna hasta 20 solicitudes pendientes a un encuestador y define el punto de entrega.</p>
     </div>

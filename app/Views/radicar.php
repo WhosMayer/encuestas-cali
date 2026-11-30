@@ -1,6 +1,6 @@
 <div class="cabecera-pagina">
     <div>
-        <p class="miga">Inicio <span>/</span> Nueva solicitud</p>
+        <p class="miga">Panel <span>/</span> Nueva solicitud</p>
         <h1>Radicar solicitud</h1>
         <p>Completa la información para programar la visita domiciliaria.</p>
     </div>
@@ -110,7 +110,7 @@
     </section>
 
     <div class="form-actions">
-        <a class="boton-secundario" href="?vista=inicio">Cancelar</a>
+        <a class="boton-secundario" href="?vista=radicar">Limpiar formulario</a>
         <button class="boton-principal" name="accion" value="radicar">Guardar solicitud</button>
     </div>
 </form>

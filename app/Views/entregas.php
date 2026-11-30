@@ -1,5 +1,5 @@
 <div class="cabecera-pagina">
-    <div><p class="miga">Inicio <span>/</span> Entregar rutas</p><h1>Entrega de hojas de ruta</h1><p>Hojas programadas para el punto Comuna <?= e($usuario['punto']) ?>.</p></div>
+    <div><p class="miga">Panel <span>/</span> Entregar rutas</p><h1>Entrega de hojas de ruta</h1><p>Hojas programadas para el punto Comuna <?= e($usuario['punto']) ?>.</p></div>
     <span class="punto-badge"><?= count($rutas) ?> hojas</span>
 </div>
 
