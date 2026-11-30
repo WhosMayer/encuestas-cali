@@ -1,5 +1,2 @@
-.env
-*.log
-Thumbs.db
-.idea/
-.vscode/
+/tmp/
+__pycache__/

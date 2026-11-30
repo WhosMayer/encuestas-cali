@@ -19,7 +19,7 @@ if ($mensaje) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Encuestas Cali</title>
-    <link rel="stylesheet" href="estilos.css?v=2">
+    <link rel="stylesheet" href="estilos.css?v=3">
     <?php if ($pantalla === 'radicar'): ?>
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
         <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
