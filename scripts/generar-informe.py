@@ -193,7 +193,7 @@ story.extend([
         ["Nominatim", "Servicio en línea", "Búsqueda del barrio o corregimiento seleccionado"],
         ["Git", "2.56.1.windows.1", "Control de versiones e historial de cambios"],
         ["Jenkins", "2.587", "Integración continua y ejecución de ci/check.php"],
-        ["OpenJDK", "21.0.12.1+1", "Entorno Java preparado para Jenkins"],
+        ["Java JDK", "21.0.7 LTS", "Entorno Java instalado para Jenkins"],
         ["Leaflet CSS/JS CDN", "1.9.4", "Carga condicionada únicamente en la pantalla de radicación"],
     ], [4.0 * cm, 3.5 * cm, 8.3 * cm]),
     p("Dependencias y operación", "H2Informe"),
