@@ -11,6 +11,11 @@ from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer, 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "output" / "pdf" / "Informe-Encuestas-Cali-Entrega-Final.pdf"
 
+# Versión aprobada por Jenkins que respalda este informe.
+COMMIT_VALIDADO = "441835e"
+EJECUCION_JENKINS = "#4"
+PRUEBAS_AUTOMATICAS = 13
+
 VERDE_OSCURO = colors.HexColor("#12383A")
 VERDE = colors.HexColor("#087B70")
 VERDE_CLARO = colors.HexColor("#EAF5F3")
@@ -118,7 +123,7 @@ story.extend([
         ["Líder", "Mayer Gómez"],
         ["Fecha", "30 de noviembre de 2026"],
         ["Entrega", "Segunda entrega y cierre del proyecto"],
-        ["Versión validada", "Commit Git 441835e - Jenkins #4 SUCCESS"],
+        ["Versión validada", f"Commit Git {COMMIT_VALIDADO} - Jenkins {EJECUCION_JENKINS} SUCCESS"],
         ["Aplicación", "http://localhost/encuestas-cali/public/"],
         ["Repositorio", "https://github.com/WhosMayer/encuestas-cali"],
     ], [4.0 * cm, 12.0 * cm]),
@@ -139,10 +144,10 @@ story.extend([
         ["3", "Ubicación geográfica", "Mapa, catálogo territorial, coordenadas y ajuste manual del marcador.", "Cumplido"],
         ["4", "Bitácora diaria", "Consulta por fecha, todos los puntos y detalle de cada radicado.", "Cumplido"],
         ["5", "Puntos estáticos", "Comunas 1, 6, 7, 13, 14, 20, 21 y oficina principal en la 17.", "Cumplido"],
-        ["6", "Hoja de ruta", "Asignación transaccional de hasta 20 solicitudes pendientes, fecha, punto y encuestador.", "Cumplido"],
+        ["6", "Hoja de ruta", "Asignación transaccional de hasta 20 solicitudes pendientes, fecha, punto y encuestador, con contador de selección.", "Cumplido"],
         ["7", "Entrega al encuestador", "Ventanilla ve su punto, registra la entrega y el encuestador consulta sus rutas.", "Cumplido"],
-        ["8", "Informe PDF", "Administrador genera un resumen operativo en PDF; cada ruta también puede imprimirse.", "Cumplido"],
-        ["9", "Dashboard", "Indicadores, mapa, distribución territorial y rutas recientes.", "Cumplido"],
+        ["8", "Informe PDF", "Administrador genera un resumen operativo en PDF; cada hoja de ruta se imprime en PDF de varias páginas sin cortar visitas.", "Cumplido"],
+        ["9", "Dashboard", "Plazo de 15 días destacado, indicadores, solicitudes por punto, distribución urbana/rural, mapa y rutas recientes.", "Cumplido"],
     ], [0.7 * cm, 3.5 * cm, 9.3 * cm, 2.5 * cm]),
     p("Correcciones de la retroalimentación", "Subtitulo"),
     p("El mapa ubica el barrio seleccionado; el sistema normaliza y bloquea direcciones repetidas; el formulario evita propuestas de correo en los campos personales; los errores conservan la información; el plan separa pruebas funcionales, seguridad, usabilidad e individuales; y este informe registra tecnologías y versiones."),
@@ -166,7 +171,8 @@ story.extend([
         ["Sprint 1", "HU-01 a HU-04: acceso, radicación, mapa y bitácora.", "Primera entrega funcional y correcciones del docente."],
         ["Sprint 2", "HU-05 a HU-09: puntos, rutas, entrega, PDF y dashboard.", "Segunda entrega terminada y migración aplicada."],
         ["Revisión", "Demostración por perfil y comparación con los nueve requisitos.", "Dashboard, ocho puntos, informe y flujos por rol."],
-        ["Retrospectiva", "Validar en servidor y base, preparar datos y conservar evidencia.", "12 pruebas automáticas y trazabilidad Git/Jenkins."],
+        ["Ajustes de cierre", "PDF de varias páginas, interfaz más sobria, dashboard centrado en el plazo y contador de carga.", "Nueva prueba automática del PDF de varias páginas."],
+        ["Retrospectiva", "Validar en servidor y base, preparar datos y conservar evidencia.", f"{PRUEBAS_AUTOMATICAS} pruebas automáticas y trazabilidad Git/Jenkins."],
     ], [3.0 * cm, 7.1 * cm, 5.9 * cm]),
     p("Definición de terminado", "Subtitulo"),
     p("Una historia está terminada cuando tiene código integrado, permisos por perfil, validación, prueba reproducible, evidencia y documentación actualizada."),
@@ -193,17 +199,17 @@ story.extend([
         ["Controlador", "Autentica, autoriza acciones, valida, selecciona modelos y vistas.", "EncuestasController.php y SesionController.php"],
         ["Modelo", "Consulta usuarios, solicitudes, rutas e indicadores mediante PDO.", "Usuario.php, Solicitud.php, Ruta.php y Dashboard.php"],
         ["Dominio", "Reglas de fechas, territorio, duplicados y límite de carga.", "app/dominio.php y territorio.json"],
-        ["Vista", "Presentación según el perfil, mensajes, tablas, mapa y formularios.", "app/Views, estilos.css, mapa.js y puntos.js"],
+        ["Vista", "Presentación según el perfil, mensajes, tablas, mapa y formularios.", "app/Views, estilos.css, mapa.js, puntos.js y rutas.js"],
         ["Servicio", "Construye documentos PDF sin exponer datos ajenos.", "PdfSimple.php"],
     ], [2.3 * cm, 7.1 * cm, 6.6 * cm]),
     p("Flujo principal", "Subtitulo"),
-    p("Navegador -> public/index.php -> controlador -> validación de dominio -> modelo PDO -> MariaDB -> vista. Para una ruta, el modelo inicia una transacción, bloquea solicitudes pendientes, crea la cabecera, inserta el orden de visita y cambia el estado antes de confirmar."),
+    p("Navegador -> public/index.php -> controlador -> validación de dominio -> modelo PDO -> MariaDB -> vista. Para una ruta, el modelo inicia una transacción, bloquea las solicitudes pendientes, crea la cabecera e inserta el orden de visita antes de confirmar; el índice único sobre solicitud_id impide asignar una solicitud dos veces."),
     p("Modelo entidad-relación", "Subtitulo"),
     tabla([
         ["Tabla", "Relaciones y propósito"],
-        ["puntos_atencion", "Catálogo de ocho ubicaciones; se relaciona con usuarios, solicitudes y rutas."],
+        ["puntos", "Catálogo de ocho ubicaciones identificadas por comuna; se relaciona con usuarios, solicitudes y rutas."],
         ["usuarios", "Credenciales, rol y punto asignado; puede crear solicitudes, recibir rutas o registrar entregas."],
-        ["solicitudes", "Datos del solicitante, territorio, coordenadas, fecha, estado y hash único de dirección."],
+        ["solicitudes", "Datos del solicitante, territorio, coordenadas, fecha, punto de radicación y hash único de dirección."],
         ["rutas", "Cabecera con fecha, punto, encuestador, creador, estado y datos de entrega."],
         ["ruta_solicitudes", "Tabla intermedia ruta-solicitud con orden de visita; una solicitud solo puede asignarse una vez."],
     ], [4.0 * cm, 12.0 * cm]),
@@ -243,8 +249,8 @@ story.extend([
     p("6. DevOps: Git y Jenkins", "Titulo"),
     tabla([
         ["Herramienta", "Qué se hizo", "Evidencia"],
-        ["Git", "Rama main, commits funcionales y bundle completo para recuperación sin red.", "Commit final 441835e e historial git log --oneline."],
-        ["Jenkins", "Pipeline obtiene el código y ejecuta ci/check.php.", "Trabajo encuestas-cali, ejecución #4 y Finished: SUCCESS."],
+        ["Git", "Rama main, commits funcionales y bundle completo para recuperación sin red.", f"Commit validado {COMMIT_VALIDADO} e historial git log --oneline."],
+        ["Jenkins", "Pipeline obtiene el código y ejecuta ci/check.php.", f"Trabajo encuestas-cali, ejecución {EJECUCION_JENKINS} y Finished: SUCCESS."],
     ], [3.1 * cm, 7.3 * cm, 5.6 * cm]),
     p("Bitácora Git", "Subtitulo"),
     tabla([
@@ -254,9 +260,11 @@ story.extend([
         ["0f9815a", "Versiones y plan de pruebas."],
         ["a87620b", "Rediseño de la interfaz."],
         ["441835e", "Segunda entrega: rutas, puntos, PDF y dashboard."],
+        ["906714d", "Apertura directa del módulo de cada perfil."],
+        [COMMIT_VALIDADO, "Cierre: PDF de varias páginas, interfaz, dashboard y contador de carga."],
     ], [3.0 * cm, 13.0 * cm]),
     p("Bitácora Jenkins", "Subtitulo"),
-    p("La ejecución #4 del 30 de noviembre de 2026 clonó el bundle, mostró el commit 441835e, validó la sintaxis de controladores, modelos, vistas, servicios y migraciones, ejecutó 12 comprobaciones OK y finalizó con SUCCESS."),
+    p(f"La ejecución {EJECUCION_JENKINS} del 30 de noviembre de 2026 clonó el bundle, mostró el commit {COMMIT_VALIDADO}, validó la sintaxis de controladores, modelos, vistas, servicios y migraciones, ejecutó {PRUEBAS_AUTOMATICAS} comprobaciones OK y finalizó con SUCCESS."),
     p("IC, EC y DC", "Subtitulo"),
     p("<b>Integración continua:</b> cada cambio integrado se valida en Jenkins. <b>Entrega continua:</b> al aprobar el pipeline se actualizan el bundle y el paquete de entrega. <b>Despliegue continuo:</b> para esta práctica la publicación es controlada en el servidor local XAMPP, no automática en producción."),
     PageBreak(),
@@ -270,16 +278,16 @@ story.extend([
         ["Grupo", "Cobertura", "Resultado"],
         ["Sintaxis", "Todos los archivos PHP de app, public, scripts y ci.", "Sin errores"],
         ["Dominio", "Solicitud urbana/rural, errores, territorio, fecha y dirección normalizada.", "8 OK"],
-        ["Entrega final", "Carga de 20, rechazo de 21, fecha de ruta y PDF válido.", "4 OK"],
-        ["Interfaz administrativa", "Inicio en dashboard, seis indicadores, ocho marcadores e informe PDF.", "Verificada"],
-        ["Integración", "Jenkins #4 sobre commit 441835e.", "SUCCESS"],
+        ["Entrega final", "Carga de 20, rechazo de 21, fecha de ruta, PDF válido y hoja de ruta de varias páginas.", "5 OK"],
+        ["Interfaz", "Dashboard con plazo de 15 días, contador de carga, acceso en celular y pantallas por perfil en escritorio y móvil.", "Verificada"],
+        ["Integración", f"Jenkins {EJECUCION_JENKINS} sobre commit {COMMIT_VALIDADO}.", "SUCCESS"],
     ], [3.0 * cm, 9.5 * cm, 3.5 * cm]),
     p("Pruebas funcionales", "Subtitulo"),
     tabla([
         ["ID", "Escenario", "Criterio"],
         ["F-01 a F-05", "Acceso, radicación, mapa, duplicados y bitácora.", "Comportamiento de primera entrega conservado."],
         ["F-06", "Mapa de puntos.", "Ocho ubicaciones requeridas."],
-        ["F-07 / F-08", "Carga de 20 e intento de 21.", "Acepta 20 y rechaza más de 20."],
+        ["F-07 / F-08", "Carga de 20 e intento de 21.", "Acepta 20; con 21 el contador avisa y el servidor rechaza."],
         ["F-09 a F-12", "Entrega, consulta del encuestador y PDF.", "Datos filtrados por punto y usuario."],
         ["F-13 / F-14", "Dashboard e informe administrativo.", "Indicadores visibles y PDF válido."],
     ], [2.0 * cm, 7.0 * cm, 7.0 * cm]),
@@ -287,12 +295,12 @@ story.extend([
     tabla([
         ["Área", "Controles especificados"],
         ["Seguridad", "Rol y propiedad de ruta, CSRF, consultas preparadas, escape HTML, hash de clave, asignación única y punto autorizado."],
-        ["Usabilidad", "Persistencia de campos, errores localizados, autocompletado controlado, estado del mapa, teclado y diseño móvil."],
+        ["Usabilidad", "Persistencia de campos, errores localizados, autocompletado controlado, estado del mapa, teclado, diseño móvil, acceso visible en celular y contador de carga."],
     ], [3.2 * cm, 12.8 * cm]),
     p("Prueba individual", "Subtitulo"),
     tabla([
         ["Integrante", "Escenario para sustentación", "Evidencia"],
-        ["Mayer Gómez", "Dashboard, informe PDF e integración Jenkins.", "Indicadores, PDF y ejecución #4."],
+        ["Mayer Gómez", "Dashboard, informe PDF e integración Jenkins.", f"Indicadores, PDF y ejecución {EJECUCION_JENKINS}."],
         ["Santiago Salamanca", "Generación de hoja de ruta.", "Fecha, punto, encuestador, orden y límite de 20."],
         ["Milton Muñoz", "Entrega, consulta y acceso no autorizado.", "Cambio de estado, ruta propia y rechazo de URL ajena."],
     ], [3.6 * cm, 7.0 * cm, 5.4 * cm]),
@@ -317,7 +325,7 @@ story.extend([
         ["CI", "Jenkinsfile y ci/check.php"],
     ], [4.0 * cm, 12.0 * cm]),
     p("9. Conclusiones", "Titulo"),
-    p("El proyecto quedó terminado de acuerdo con los nueve puntos del enunciado. La segunda entrega añade los ocho puntos de atención, generación y entrega de rutas, consulta del encuestador, documentos PDF y dashboard. La base instalada fue migrada sin perder registros; el administrador abre directamente el dashboard; y Jenkins #4 aprobó la versión final con 12 pruebas."),
+    p(f"El proyecto quedó terminado de acuerdo con los nueve puntos del enunciado. La segunda entrega añade los ocho puntos de atención, generación y entrega de rutas, consulta del encuestador, documentos PDF y dashboard. La base instalada fue migrada sin perder registros y cada perfil abre directamente su módulo. En el cierre se corrigió la hoja de ruta en PDF para que use varias páginas, se simplificó la interfaz y el dashboard destaca el plazo de 15 días. Jenkins {EJECUCION_JENKINS} aprobó la versión final con {PRUEBAS_AUTOMATICAS} pruebas."),
     p("Para la sustentación se recomienda demostrar tres recorridos: administrador abre dashboard y PDF; enrutador crea una ruta; ventanilla la entrega y el encuestador la consulta. Cada integrante debe explicar el recorrido MVC de su escenario.", "NotaFinal"),
 ])
 

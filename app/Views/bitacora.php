@@ -8,7 +8,6 @@
 
 <form method="get" class="filtro-card">
     <input type="hidden" name="vista" value="bitacora">
-    <div class="filtro-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></div>
     <label>Fecha de consulta <input type="date" name="fecha" value="<?= e(is_string($fecha) ? $fecha : '') ?>" required></label>
     <button class="boton-principal">Consultar solicitudes</button>
 </form>

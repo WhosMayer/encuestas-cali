@@ -15,7 +15,6 @@ if ($mensaje) {
 
 $nombreRol = $rol ? ucfirst((string) $rol) : '';
 $inicialRol = $nombreRol !== '' ? mb_strtoupper(mb_substr($nombreRol, 0, 1)) : 'E';
-$fechaActual = new DateTimeImmutable('now', new DateTimeZone('America/Bogota'));
 $vistasPrincipales = [
     'administrador' => 'dashboard',
     'ventanilla' => 'radicar',
@@ -31,7 +30,7 @@ $vistaPrincipal = $vistasPrincipales[$rol] ?? 'puntos';
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Encuestas Cali</title>
-    <link rel="stylesheet" href="estilos.css?v=5">
+    <link rel="stylesheet" href="estilos.css?v=6">
     <?php if (in_array($pantalla, ['radicar', 'dashboard', 'puntos'], true)): ?>
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
         <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
@@ -40,6 +39,8 @@ $vistaPrincipal = $vistasPrincipales[$rol] ?? 'puntos';
         <script src="mapa.js" defer></script>
     <?php elseif (in_array($pantalla, ['dashboard', 'puntos'], true)): ?>
         <script src="puntos.js" defer></script>
+    <?php elseif ($pantalla === 'rutas'): ?>
+        <script src="rutas.js" defer></script>
     <?php endif; ?>
 </head>
 <body>
@@ -106,16 +107,6 @@ $vistaPrincipal = $vistasPrincipales[$rol] ?? 'puntos';
         </aside>
 
         <div class="app-content">
-            <header class="topbar">
-                <div>
-                    <small>Panel operativo</small>
-                    <strong><?= e($nombreRol) ?></strong>
-                </div>
-                <div class="fecha-hoy">
-                    <span aria-hidden="true"><?= e($fechaActual->format('d')) ?></span>
-                    <div><small><?= e($fechaActual->format('m/Y')) ?></small><strong>Cali</strong></div>
-                </div>
-            </header>
             <main id="contenido">
                 <?php if ($notificacion): ?><p class="alerta exito" role="status"><?= e($notificacion) ?></p><?php endif; ?>
                 <?php if ($mensaje): ?><p class="alerta error" role="alert"><?= e($mensaje) ?></p><?php endif; ?>
@@ -125,26 +116,14 @@ $vistaPrincipal = $vistasPrincipales[$rol] ?? 'puntos';
     </div>
 <?php else: ?>
     <div class="login-shell">
-        <section class="login-showcase" aria-label="Presentación de Encuestas Cali">
+        <main class="login-main" id="contenido">
             <a class="marca marca-login" href="./">
                 <span class="marca-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
                 <span>Encuestas Cali<small>Gestión territorial</small></span>
             </a>
-            <div class="showcase-contenido">
-                <p class="sobrelinea">Atención ciudadana</p>
-                <h1>Información clara para llegar a cada hogar.</h1>
-                <p>Registra solicitudes, ubica visitas y consulta la operación diaria desde un mismo lugar.</p>
-                <ul class="beneficios">
-                    <li><span>01</span> Registro organizado</li>
-                    <li><span>02</span> Ubicación precisa</li>
-                    <li><span>03</span> Seguimiento diario</li>
-                </ul>
-            </div>
-            <p class="showcase-pie">Sistema interno · Santiago de Cali</p>
-        </section>
-        <main class="login-main" id="contenido">
             <?php if ($mensaje): ?><p class="alerta error" role="alert"><?= e($mensaje) ?></p><?php endif; ?>
             <?php require __DIR__ . '/' . $pantalla . '.php'; ?>
+            <p class="login-pie">Sistema interno · Santiago de Cali</p>
         </main>
     </div>
 <?php endif; ?>

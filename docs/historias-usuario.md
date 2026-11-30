@@ -34,7 +34,7 @@ Como integrante de la operación quiero visualizar los puntos de las comunas 1, 
 
 Como enrutador quiero agrupar hasta 20 solicitudes pendientes para asignar una carga controlada a un encuestador.
 
-**Criterios de aceptación:** selecciona máximo 20 solicitudes no asignadas, encuestador, fecha y punto; impide asignaciones duplicadas; genera orden e identificador de hoja.
+**Criterios de aceptación:** selecciona máximo 20 solicitudes no asignadas, encuestador, fecha y punto; muestra cuántas solicitudes lleva seleccionadas; impide asignaciones duplicadas; genera orden e identificador de hoja.
 
 ## HU-07 - Entrega y consulta de ruta
 
@@ -52,7 +52,7 @@ Como administrador quiero descargar un informe PDF para conservar evidencia de l
 
 Como administrador quiero ver indicadores resumidos para analizar atención, asignación y cumplimiento.
 
-**Criterios de aceptación:** presenta tarjetas de indicadores, distribución urbana/rural, mapa de puntos y rutas recientes.
+**Criterios de aceptación:** destaca las solicitudes que superan el plazo de 15 días; presenta tarjetas de indicadores, solicitudes por punto de atención, distribución urbana/rural, mapa de puntos y rutas recientes.
 
 ## Requerimientos no funcionales
 

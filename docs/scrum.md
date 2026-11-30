@@ -31,6 +31,13 @@ El backlog está compuesto por las nueve historias de usuario documentadas en `h
 - HU-05 a HU-09.
 - Resultado: puntos estáticos, hojas de ruta, entrega, consulta del encuestador, PDF y dashboard.
 
+### Ajustes de cierre
+
+- La hoja de ruta en PDF pasa a varias páginas para no perder visitas en cargas de 20 con direcciones largas.
+- Interfaz más sobria: acceso visible en celular, menos decoración y dashboard centrado en el plazo de 15 días.
+- Contador de selección al armar la hoja de ruta.
+- Prueba automática nueva para el PDF de varias páginas (13 comprobaciones en total).
+
 ### Revisión
 
 - Demostración por perfil y ejecución del pipeline.

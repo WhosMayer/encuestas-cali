@@ -100,7 +100,6 @@
         <div class="mapa-layout">
             <div id="mapa" aria-label="Mapa de Cali"></div>
             <div class="coordenadas-card">
-                <span class="coordenadas-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
                 <h3>Coordenadas</h3>
                 <p>Se completan al ubicar o mover el marcador.</p>
                 <label>Latitud <input id="latitud" name="latitud" inputmode="decimal" value="<?= e($datos['latitud'] ?? '') ?>" required></label>

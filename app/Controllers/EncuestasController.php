@@ -162,6 +162,11 @@ final class EncuestasController
             $mensaje = 'No fue posible completar la operación. Vuelve a intentarlo.';
         }
 
+        // Los PDF no tienen vista HTML: si no se pudieron enviar, se vuelve al módulo del perfil.
+        if (in_array($pantalla, ['ruta-pdf', 'informe'], true)) {
+            $pantalla = $modulo;
+        }
+
         $radicada = $_SESSION['radicada'] ?? null;
         unset($_SESSION['radicada']);
         require __DIR__ . '/../Views/layout.php';

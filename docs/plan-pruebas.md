@@ -11,12 +11,12 @@
 | F-05 | Consultar la bitácora por fecha | Se muestran las solicitudes de todos los puntos para el día seleccionado |
 | F-06 | Abrir el mapa de puntos | Aparecen las comunas 1, 6, 7, 13, 14, 20, 21 y la oficina principal en la 17 |
 | F-07 | Seleccionar 20 solicitudes pendientes | Se crea una hoja sin repetir solicitudes y con orden de visita |
-| F-08 | Intentar seleccionar 21 solicitudes | El sistema rechaza la carga y conserva las solicitudes pendientes |
+| F-08 | Intentar seleccionar 21 solicitudes | El contador muestra "21 de 20", desactiva el botón y el servidor también rechaza la carga |
 | F-09 | Consultar entregas desde ventanilla | Solo aparecen hojas del punto asignado a esa cuenta |
 | F-10 | Confirmar entrega | La hoja cambia de Generada a Entregada y registra fecha y usuario |
 | F-11 | Ingresar como encuestador | Solo se muestran sus propias hojas de ruta |
-| F-12 | Abrir la hoja en PDF | El documento contiene fecha, encuestador, punto y orden de visitas |
-| F-13 | Abrir dashboard como administrador | Se muestran indicadores, mapa, distribución y rutas recientes |
+| F-12 | Abrir la hoja en PDF | El documento contiene fecha, encuestador, punto y orden de visitas; si no cabe en una página continúa en la siguiente sin cortar ninguna visita |
+| F-13 | Abrir dashboard como administrador | Se destacan las solicitudes con más de 15 días sin asignar y se muestran indicadores, solicitudes por punto, distribución urbana/rural, mapa y rutas recientes |
 | F-14 | Generar informe administrativo | El navegador recibe un PDF válido con indicadores y puntos |
 
 ## Pruebas de seguridad
@@ -42,6 +42,12 @@
 | U-03 | Ubicación cartográfica | Al seleccionar un sector aparece un estado de búsqueda y el mapa se centra |
 | U-04 | Navegación con teclado | Todos los controles reciben foco visible y funcionan con Tab y Enter |
 | U-05 | Pantalla pequeña | El formulario pasa de dos columnas a una sin desplazamiento horizontal |
+| U-06 | Inicio de sesión en celular | El formulario de acceso es visible sin desplazarse |
+| U-07 | Selección de la carga | El enrutador ve en todo momento cuántas solicitudes lleva de las 20 permitidas |
+
+## Pruebas automáticas
+
+`ci/check.php` revisa la sintaxis de todos los archivos PHP y ejecuta 13 comprobaciones sin base de datos: ocho de reglas de solicitud, territorio, fechas y direcciones; dos del límite de 20 solicitudes; una de fecha de ruta; y dos de PDF (documento válido con tabla de referencias correcta, y hoja de ruta larga en varias páginas sin perder visitas). Jenkins ejecuta el mismo script en cada integración.
 
 ## Prueba individual
 

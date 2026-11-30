@@ -5,7 +5,7 @@
             <h1>Detalle de la solicitud</h1>
             <p>Información completa del registro seleccionado.</p>
         </div>
-        <span class="estado-radicado"><i aria-hidden="true"></i> Registrado</span>
+        <span class="estado-chip entregada">Registrado</span>
     </div>
     <section class="detalle-card">
         <div class="detalle-identidad">

@@ -25,6 +25,28 @@ $entrada = [
 [$cargaValida, $errorCarga] = validarCargaRuta(range(1, 20));
 [, $errorCargaLarga] = validarCargaRuta(range(1, 21));
 $pdfPrueba = PdfSimple::crear('Prueba', ['Línea de validación']);
+$visitasLargas = [];
+for ($i = 1; $i <= 20; $i++) {
+    $visitasLargas[] = sprintf('%02d. #%d - %s - %s', $i, $i, str_repeat('Nombre Apellido ', 6), str_repeat('Calle 10 # 20-30 ', 8));
+}
+$pdfLargo = PdfSimple::crear('Hoja de ruta', array_merge(array_fill(0, 8, 'Encabezado'), $visitasLargas));
+
+function xrefValido(string $pdf): bool
+{
+    if (!preg_match('/startxref\n(\d+)\n%%EOF$/D', $pdf, $coincidencia)) {
+        return false;
+    }
+    $tabla = substr($pdf, (int) $coincidencia[1]);
+    if (!str_starts_with($tabla, 'xref') || !preg_match_all('/^(\d{10}) 00000 n $/m', $tabla, $entradas)) {
+        return false;
+    }
+    foreach ($entradas[1] as $indice => $posicion) {
+        if (!str_starts_with(substr($pdf, (int) $posicion), ($indice + 1) . ' 0 obj')) {
+            return false;
+        }
+    }
+    return true;
+}
 $pruebas = [
     'Solicitud urbana válida' => !$errores && $urbana['corregimiento'] === null,
     'Solicitud rural sin comuna ni barrio' => !$erroresRurales && $rural['comuna'] === null && $rural['barrio'] === null,
@@ -39,7 +61,10 @@ $pruebas = [
     'Acepta una hoja de ruta con 20 solicitudes' => !$errorCarga && count($cargaValida) === 20,
     'Rechaza una hoja de ruta con más de 20 solicitudes' => $errorCargaLarga !== '',
     'Acepta la fecha actual para una ruta' => fechaRutaValida(date('Y-m-d')),
-    'Genera un documento PDF válido' => str_starts_with($pdfPrueba, '%PDF-1.4') && str_ends_with($pdfPrueba, '%%EOF'),
+    'Genera un documento PDF válido' => str_starts_with($pdfPrueba, '%PDF-1.4') && str_ends_with($pdfPrueba, '%%EOF') && xrefValido($pdfPrueba),
+    'El PDF de una ruta larga usa varias páginas sin perder visitas' =>
+        str_contains($pdfLargo, '/Count 2') && str_contains($pdfLargo, '(20. #20 - ')
+        && str_contains($pdfLargo, "P\xE1gina 2 de 2") && xrefValido($pdfLargo),
 ];
 foreach ($pruebas as $nombre => $ok) {
     if (!$ok) {

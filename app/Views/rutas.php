@@ -66,7 +66,10 @@
         <?php endif; ?>
     </section>
     <?php if ($pendientes): ?>
-        <div class="form-actions"><button class="boton-principal" name="accion" value="generar-ruta">Generar hoja de ruta</button></div>
+        <div class="form-actions">
+            <p class="contador-seleccion" id="contador-seleccion" aria-live="polite">Selecciona entre 1 y 20 solicitudes.</p>
+            <button class="boton-principal" id="generar-ruta" name="accion" value="generar-ruta">Generar hoja de ruta</button>
+        </div>
     <?php endif; ?>
 </form>
 
