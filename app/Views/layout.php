@@ -118,7 +118,6 @@ $vistaPrincipal = $vistasPrincipales[$rol] ?? 'puntos';
         <div class="app-content">
             <main id="contenido">
                 <?php if ($notificacion): ?><p class="alerta exito" role="status"><?= e($notificacion) ?></p><?php endif; ?>
-                <?php if ($mensaje): ?><p class="alerta error" role="alert"><?= e($mensaje) ?></p><?php endif; ?>
                 <?php require __DIR__ . '/' . $pantalla . '.php'; ?>
             </main>
         </div>
@@ -130,7 +129,6 @@ $vistaPrincipal = $vistasPrincipales[$rol] ?? 'puntos';
                 <span class="marca-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
                 <span>Encuestas Cali<small>Gestión territorial</small></span>
             </a>
-            <?php if ($mensaje): ?><p class="alerta error" role="alert"><?= e($mensaje) ?></p><?php endif; ?>
             <?php require __DIR__ . '/' . $pantalla . '.php'; ?>
             <p class="login-pie">Sistema interno · Santiago de Cali</p>
         </main>

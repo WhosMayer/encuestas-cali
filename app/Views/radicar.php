@@ -9,17 +9,6 @@
         Punto · Comuna <?= e($usuario['punto']) ?>
     </span>
 </div>
-<?php if ($radicada): ?><p class="alerta exito" role="status">Solicitud #<?= e($radicada) ?> registrada correctamente.</p><?php endif; ?>
-<?php if ($errores): ?>
-    <div class="alerta error resumen-errores" role="alert">
-        <strong>Revisa los campos señalados</strong>
-        <ul>
-        <?php foreach ($errores as $campo => $error): ?>
-            <li><a href="#<?= e($campo) ?>"><?= e($error) ?></a></li>
-        <?php endforeach; ?>
-        </ul>
-    </div>
-<?php endif; ?>
 <form method="post" class="formulario-solicitud" autocomplete="off" data-form-type="other">
     <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
     <div class="autocompletado-trampa" aria-hidden="true">
