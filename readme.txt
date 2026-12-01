@@ -35,7 +35,10 @@ La migración conserva los registros históricos y activa el bloqueo de nuevas
 direcciones repetidas. El formulario desactiva el autocompletado para impedir que
 el navegador inserte un correo guardado en nombres o dirección.
 
-Pruebas: C:/xampp/php/php.exe ci/check.php
+Pruebas rápidas: C:/xampp/php/php.exe ci/check.php
+Prueba integral con MariaDB activo: C:/xampp/php/php.exe ci/check-db.php
+La prueba integral crea datos ficticios, recorre radicación, ruta, entrega,
+encuesta y calidad, y elimina exclusivamente esos datos al terminar.
 Plan de pruebas funcionales, seguridad, usabilidad e individual: docs/plan-pruebas.md
 Jenkins: crea una tarea Pipeline desde SCM para este repositorio y selecciona
 Jenkinsfile. El agente necesita Git y PHP con mbstring. El pipeline comprueba
@@ -59,3 +62,4 @@ Documentación final:
 - Scrum: docs/scrum.md
 - Modelo ER: docs/modelo-er.mmd
 - DevOps: docs/devops.md
+- Informe final completo: output/pdf/Informe-Encuestas-Cali-Entrega-Final-Completo.pdf
