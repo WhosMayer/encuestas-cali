@@ -62,4 +62,4 @@ Documentación final:
 - Scrum: docs/scrum.md
 - Modelo ER: docs/modelo-er.mmd
 - DevOps: docs/devops.md
-- Informe final completo: output/pdf/Informe-Encuestas-Cali-Entrega-Final-Completo.pdf
+El informe final se entrega como archivo separado y no forma parte del repositorio.
