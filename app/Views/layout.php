@@ -31,7 +31,7 @@ $vistaPrincipal = $vistasPrincipales[$rol] ?? 'puntos';
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Encuestas Cali</title>
     <link rel="stylesheet" href="estilos.css?v=7">
-    <?php if (in_array($pantalla, ['radicar', 'dashboard', 'puntos'], true)): ?>
+    <?php if (in_array($pantalla, ['radicar', 'dashboard', 'puntos'], true) || ($pantalla === 'ruta' && $rol === 'encuestador')): ?>
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
         <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
     <?php endif; ?>
@@ -43,6 +43,8 @@ $vistaPrincipal = $vistasPrincipales[$rol] ?? 'puntos';
         <script src="rutas.js" defer></script>
     <?php elseif ($pantalla === 'encuesta'): ?>
         <script src="encuesta.js" defer></script>
+    <?php elseif ($pantalla === 'ruta' && $rol === 'encuestador'): ?>
+        <script src="recorridos.js" defer></script>
     <?php elseif ($pantalla === 'revisar'): ?>
         <script src="revisar.js" defer></script>
     <?php endif; ?>

@@ -293,6 +293,25 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--ro
     border-radius: var(--radio);
 }
 .tabla-card { overflow: hidden; background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); }
+.recorrido-card { margin: 1.25rem 0; padding: 1.1rem 1.25rem 1rem; background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); }
+.recorrido-cabecera { align-items: center; padding: 0 0 .8rem; }
+.recorrido-cabecera p { margin-top: .2rem; color: var(--texto-secundario); font-size: .86rem; }
+.recorrido-acciones { display: flex; flex-wrap: wrap; gap: .6rem; }
+.recorrido-metricas { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: .75rem; }
+.recorrido-metricas span { padding: .35rem .65rem; color: var(--azul-800); background: #eff6f8; border-radius: 7px; font-size: .83rem; font-weight: 600; }
+#recorridos-mapa { min-height: 470px; overflow: hidden; background: #dfeaed; border: 1px solid var(--borde); border-radius: 10px; }
+.recorrido-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(230px, .8fr); gap: 1rem; }
+.lista-paradas { display: grid; align-content: start; gap: .35rem; max-height: 470px; overflow-y: auto; margin: 0; padding: 0; list-style: none; }
+.parada-item { display: flex; align-items: center; gap: .7rem; min-width: 0; padding: .55rem; border: 1px solid var(--borde); border-radius: 8px; }
+.parada-numero { display: grid; flex: 0 0 30px; place-items: center; width: 30px; height: 30px; color: #fff; background: var(--turquesa-700); border-radius: 50%; font-weight: 700; }
+.parada-detalle { display: grid; min-width: 0; line-height: 1.35; }
+.parada-detalle strong, .parada-detalle small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.parada-detalle small { font-size: .76rem; }
+.parada-icono { background: transparent; border: 0; }
+.parada-icono span { display: grid; place-items: center; width: 34px; height: 34px; color: #fff; background: var(--turquesa-700); border: 2px solid #fff; border-radius: 50%; box-shadow: 0 2px 7px #172b3a66; font-size: .85rem; font-weight: 700; }
+.parada-icono.completada span { background: #2f805e; }
+.atribucion-rutas { margin-top: .6rem; color: var(--texto-secundario); font-size: .75rem; text-align: right; }
+.atribucion-rutas a { color: var(--azul-800); }
 .tabla-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.25rem; border-bottom: 1px solid var(--borde); }
 .tabla-cabecera p { margin-top: .2rem; color: var(--texto-secundario); font-size: .84rem; }
 .contador { padding: .3rem .65rem; color: var(--turquesa-700); background: var(--turquesa-100); border-radius: 999px; font-size: .76rem; font-weight: 600; }
@@ -474,6 +493,8 @@ label small { font-weight: 400; }
     .sesion-datos, .sesion-card .avatar { display: none; }
     #contenido { width: min(100% - 2rem, 920px); margin-top: 1.5rem; }
     .mapa-layout { grid-template-columns: 1fr; }
+    .recorrido-layout { grid-template-columns: 1fr; }
+    .lista-paradas { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 280px; }
     .coordenadas-card { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem 1rem; align-items: end; }
     .coordenadas-card h3, .coordenadas-card p { grid-column: 1 / -1; }
     .coordenadas-card p { margin-bottom: 0; }
@@ -489,6 +510,10 @@ label small { font-weight: 400; }
     .sidebar-nav a { flex: 1 0 auto; justify-content: center; }
     #contenido { width: min(100% - 1.5rem, 640px); margin: 1.25rem auto 3rem; }
     .cabecera-pagina { align-items: flex-start; flex-direction: column; gap: 1rem; }
+    .recorrido-cabecera { align-items: flex-start; flex-direction: column; }
+    .recorrido-acciones { width: 100%; }
+    .recorrido-acciones > * { flex: 1 1 100%; }
+    .lista-paradas { grid-template-columns: 1fr; }
     .campos, .lista-menores { grid-template-columns: 1fr; }
     .filtro-card { grid-template-columns: 1fr; }
     .filtro-card button { width: 100%; }
@@ -514,5 +539,6 @@ label small { font-weight: 400; }
     .acceso { padding: 1.35rem; }
     .form-section { padding: 1.1rem; }
     #mapa { min-height: 310px; }
+    #recorridos-mapa { min-height: 360px; }
     th, td { padding: .65rem .75rem; }
 }

@@ -15,6 +15,40 @@
         <article class="resumen-card"><div><small>Estado</small><strong><?= e(ucfirst($ruta['estado'])) ?></strong></div></article>
     </section>
 
+    <?php if ($rol === 'encuestador'): ?>
+        <?php
+        $paradasMapa = array_map(static fn(array $fila): array => [
+            'id' => (int) $fila['id'],
+            'ordenOriginal' => (int) $fila['orden'],
+            'lat' => is_numeric($fila['latitud']) ? (float) $fila['latitud'] : null,
+            'lng' => is_numeric($fila['longitud']) ? (float) $fila['longitud'] : null,
+            'completada' => $fila['encuesta_estado'] !== null,
+            'direccion' => (string) $fila['direccion'],
+            'sector' => (string) ($fila['barrio'] ?: $fila['corregimiento']),
+        ], $ruta['solicitudes']);
+        ?>
+        <section class="recorrido-card" aria-labelledby="titulo-recorrido">
+            <div class="tabla-cabecera recorrido-cabecera">
+                <div><h2 id="titulo-recorrido">Recorrido recomendado</h2><p>El orden sugerido se calcula al abrir esta hoja y no cambia el orden guardado.</p></div>
+                <div class="recorrido-acciones">
+                    <button type="button" id="calcular-recorrido">Optimizar recorrido</button>
+                    <a class="boton-secundario" id="ir-siguiente" href="#" hidden>Ir al siguiente domicilio</a>
+                </div>
+            </div>
+            <div class="recorrido-metricas" aria-live="polite">
+                <span id="progreso-recorrido">0 / <?= count($ruta['solicitudes']) ?> encuestas completadas</span>
+                <span id="distancia-recorrido"></span><span id="tiempo-recorrido"></span>
+            </div>
+            <p class="estado-mapa" id="estado-recorrido" role="status">Preparando mapa…</p>
+            <div class="recorrido-layout">
+                <div id="recorridos-mapa" role="region" aria-label="Mapa del recorrido recomendado"></div>
+                <ol class="lista-paradas" id="lista-paradas"></ol>
+            </div>
+            <script type="application/json" id="datos-recorrido"><?= json_encode($paradasMapa, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?></script>
+            <p class="atribucion-rutas">Calles y tiempos: <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM</a>. Mapa © OpenStreetMap.</p>
+        </section>
+    <?php endif; ?>
+
     <section class="tabla-card">
         <div class="tabla-cabecera"><div><h2>Orden de visitas</h2><p>Datos de control y contacto para el recorrido.</p></div></div>
         <div class="tabla"><table>
