@@ -1,4 +1,6 @@
 /tmp/
 __pycache__/
 /output/
+/docs/
+/scripts/generar-informe.py
 /scripts/generar-informe-final.py
